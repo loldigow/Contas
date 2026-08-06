@@ -1,0 +1,39 @@
+﻿using Core.Interfaces.Repository;
+using Core.Model;
+using Core.Models;
+using Microsoft.EntityFrameworkCore;
+using SQLiteDB.Migrations;
+using SQLiteDB.SQLiteModels;
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
+
+namespace SQLiteDB.Repository
+{
+    public class FechamentoRepository : BaseRepository<BaixaLiteModel>, IFechamentoRepository
+    { 
+
+        public async Task<Baixa> ObtenhaFechamentoDoUltimoMes(int mes, int ano)
+        {
+            var query = FormattableStringFactory.Create(@"
+SELECT 
+*
+FROM BAIXA WHERE DIA = {0} AND MES = {1}", mes, ano);
+
+            var baixa = await _db.Database.SqlQuery<BaixaLiteModel>(query).FirstOrDefaultAsync();
+            if(baixa != null)
+            {
+                return new Baixa()
+                {
+                    Id = baixa.Id,
+                    Dia = baixa.Dia,
+                    Mes = baixa.Mes,
+                    Ano = baixa.Ano,
+                    ValorEsperado = baixa.ValorEsperado,
+                    ValorReal = baixa.ValorReal
+                };
+            }
+            return null;
+        }
+    }
+}
+

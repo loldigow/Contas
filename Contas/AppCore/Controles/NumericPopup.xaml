@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mopup:PopupPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Contas.AppCore.Controles.NumericPopup"
+             xmlns:controles="clr-namespace:Contas.AppCore.Controles"
+             xmlns:mopup="clr-namespace:Mopups.Pages;assembly=Mopups">
+
+    <Grid RowDefinitions="*,auto">
+        <Border Grid.Row="1"
+                Padding="10" 
+                BackgroundColor="{AppThemeBinding Light='#FFFFFF',
+                                                  Dark='#283138'}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,0,0" />
+            </Border.StrokeShape>
+
+            <StackLayout Spacing="15">
+
+                <controles:AppLabel x:Name="LabelDefaultTitulo"
+                                    Margin="10"
+                                    FontAttributes="Bold"
+                                    FontSize="Title"
+                                    TextColor="{AppThemeBinding Dark='White', Light='White'}"
+                                    HorizontalTextAlignment="Start" />
+                <controles:AppLabel x:Name="LabelDefaultMensagem"
+                                    Margin="10"
+                                        TextColor="{AppThemeBinding Dark='White', Light='White'}"
+                                        FontSize="Subtitle"
+                                    FontAttributes="Bold" 
+                                    HorizontalTextAlignment="Start" />
+
+                <Grid>
+                    <Border BackgroundColor="Transparent" x:Name="BorderEntry">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <Entry  Grid.Column="0"
+                                Margin="1,5,0,0"
+                                TextColor="{AppThemeBinding Dark='White', Light='White'}"
+                                x:Name="EntryNumerico"
+                                Keyboard="Numeric"
+                                BackgroundColor="Transparent"  
+                                HorizontalTextAlignment="Start"  
+                                VerticalTextAlignment="End" />
+                    </Border>
+                </Grid>
+                <Grid ColumnDefinitions="*,5,*">
+                    <Button Text="Cancelar" 
+                            Grid.Column="0"   
+                            BackgroundColor="#7a2101"
+                            TextColor="{AppThemeBinding Dark='White', Light='White'}"
+                            Clicked="Button_Clicked"/>
+                    
+                    <Button Text="Ok" 
+                            BackgroundColor="#249544"
+                            TextColor="White"
+                            Grid.Column="2"  
+                            Clicked="Button_Clicked_1"/>
+
+                </Grid> 
+            </StackLayout>
+        </Border>
+    </Grid>
+</mopup:PopupPage>

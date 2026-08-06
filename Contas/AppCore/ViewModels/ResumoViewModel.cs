@@ -1,0 +1,129 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Contas.AppCore.Attributes;
+using Contas.AppCore.Controles;
+using Contas.AppCore.Models;
+using Contas.AppCore.Views;
+using Core.Interfaces.Services;
+using Core.Services;
+using System.Collections.ObjectModel;
+
+namespace Contas.AppCore.ViewModels
+{
+    public partial class ResumoViewModel : BaseViewModel
+    {
+        public ObservableCollection<CardSection> Cards { get; set; } = new ObservableCollection<CardSection>();
+
+        [Dependent]
+        IRelatorioMesService _relatorioMesService { get; set; }
+         
+        public ResumoViewModel()
+        {
+            Data = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+        }
+
+        [ObservableProperty]
+        DateTime data;
+
+        [ObservableProperty]
+        decimal acumuladoDoUltimoMes;
+
+        [ObservableProperty]
+        decimal totalFinalDoMes;
+
+        [ObservableProperty]
+        decimal totalEntradasFinalDoMes;
+
+        [ObservableProperty]
+        decimal totalSaidasFinalDoMes;
+
+        [ObservableProperty]
+        decimal finalDoMes;
+
+        [RelayCommand]
+        async Task TroqueData(string direcao)
+        {
+            int numero = direcao == "+" ? 1 : -1;
+            Data = Data.AddMonths(numero);
+            await CarregueContasDoMes();
+        }
+
+        public override async Task OnAppearingAsync(object parametro)
+        { 
+            await CarregueContasDoMes();
+        }
+
+        [RelayCommand]
+        async Task AbraConta(object itemSelecionado)
+        {
+            if (itemSelecionado is DayCard card)
+            {
+                var pagina = new CadastroLancamentoPage(card.Lancamento);
+                await Page.Navigation.PushAsync(pagina);
+            }
+            else
+            {
+                var pagina = new CadastroLancamentoPage();
+                await Page.Navigation.PushAsync(pagina);
+            }
+        }
+
+        private async Task CarregueContasDoMes()
+        {
+            try
+            {
+
+
+                Cards.Clear();
+                var relatorio = await _relatorioMesService.ObtenhaRelatorioDoMes(Data.Month, Data.Year);
+                var acumulado = relatorio.AcumuladoDoUltimoMes;
+                var totalEntradas = (decimal)0;
+                var totalSaidas = (decimal)0;
+
+                AcumuladoDoUltimoMes = acumulado;
+                foreach (var lancamento in relatorio.Lancamentos.GroupBy(x => x.Data.Day))
+                {
+                    var despesas = lancamento.Where(x => x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Saida).Sum(x => x.Valor);
+                    var receitas = lancamento.Where(x => x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Entrada).Sum(x => x.Valor);
+
+                    var lancamentos = lancamento.Select(x => new DayCard()
+                    {
+                        Descricao = x.Descricao,
+                        Nome = x.Nome,
+                        Valor = x.Valor,
+                        Direcao = x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Entrada ? "+" : "-",
+                        Cor = Color.FromRgba(x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Entrada ? "#10b64a" : "#e33c2f"),
+                        Lancamento = x
+                    }).ToList();
+
+                    var cardSection = new CardSection($"Dia {lancamento.Key}", lancamentos)
+                    {
+                        TotalDoDia = acumulado
+                    };
+
+                    Cards.Add(cardSection);
+
+                    acumulado = acumulado + receitas - despesas;
+                    totalEntradas += receitas;
+                    totalSaidas += despesas;
+                }
+                TotalFinalDoMes = acumulado;
+                TotalEntradasFinalDoMes = totalEntradas;
+                TotalSaidasFinalDoMes = totalSaidas;
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+
+                    await AppPopupPage.ShowErro("Erro", ex.Message);
+                }
+                catch (Exception e)
+                {
+
+                }
+
+            }
+        }
+    }
+}

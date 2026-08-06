@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:BaseView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Contas.AppCore.Views.CadastroLancamentoPage"
+             xmlns:view="clr-namespace:Contas.AppCore.Views" 
+             xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
+             x:Name="CadastroTelaWidget"  
+             NavigationPage.HasNavigationBar="False"
+             xmlns:controles="clr-namespace:Contas.AppCore.Controles"  
+             x:DataType="viewModel:CadastroLancamentoViewModel" >
+    <Grid RowDefinitions="*,auto" >
+
+        <VerticalStackLayout Spacing="10" Grid.Row="0" Padding="10">
+            <controles:AppLabel Text="{Binding NomeTela}" FontSize="Title"/>
+            <controles:AppEntry TextColor="White" LabelTexto="Nome" Texto="{Binding LancamentoAppModel.Nome}" InputEnabled="{Binding EhTelaEditavel}"  />
+            <Grid ColumnDefinitions="*,10,*">
+
+                <Grid Grid.Column="0">
+                    <Border BackgroundColor="Transparent">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10" />
+                        </Border.StrokeShape>
+                        <!--<Border.GestureRecognizers>
+                            <TapGestureRecognizer/>
+                        </Border.GestureRecognizers>-->
+                        <DatePicker VerticalOptions="Center" Date="{Binding LancamentoAppModel.Data, Mode=TwoWay}" TextColor="White" IsEnabled="{Binding EhTelaEditavel}" />
+
+                    </Border>
+                    <controles:AppLabel x:Name="LabelText"
+                                        Margin="5,0"
+                                        Padding="5,0"
+                                        BackgroundColor="{AppThemeBinding Light='#1e1e1e',
+                                                              Dark='#1c1c1c'}"
+                                        HorizontalOptions="Start"
+                                        Text="Data"
+                                        FontSize="Micro"
+                                        VerticalOptions="Start" />
+                </Grid>
+
+                <controles:NumericInput TextColor="White" Grid.Column="2" InputEnabled="{Binding EhTelaEditavel}"  Texto="{Binding LancamentoAppModel.Valor }" LabelTexto="Valor"  />
+            </Grid>
+            <controles:AppEntry TextColor="White" LabelTexto="Observação" Texto="{Binding LancamentoAppModel.Observacao}" InputEnabled="{Binding EhTelaEditavel}"    HeightRequest="100"/>
+
+            <controles:MyPicker
+                            DisplayMebmer="Descricao"
+                            FilterCommand="{Binding FiltraTipoDeConta}"
+                            LabelTexto="Tipo de contas"
+                            MyPickerEnabled="{Binding EhTelaEditavel}"
+                            OnItemChanged="{Binding AoTrocarTipoDeContaCommand}"
+                            Valor="{Binding LancamentoAppModel.TipoLancamento}" />
+            <!---->
+
+
+        </VerticalStackLayout>
+        <controles:AppBorder Grid.Row="2" >
+            <controles:AppBorder.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,0,0" />
+            </controles:AppBorder.StrokeShape>
+
+            <StackLayout Spacing="5" Padding="10">
+                <Button Text="Salvar"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.SalveCommand}" IsVisible="{Binding EhTelaEditavel}"   />
+                <Button Text="Baixar"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.BaixeCommand}" IsVisible="{Binding EhBaixavel}"   />
+                <Button Text="Editar"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.HabiliteEdicaoCommand}" IsVisible="{Binding EhTelaEditavel, Converter={x:StaticResource InvertedBoolConverter}}"   /> 
+                <Button Text="{Binding DescricaoCancelarVoltar}"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.VolteCommand}"  />
+            </StackLayout>
+
+        </controles:AppBorder>
+    </Grid>
+</view:BaseView>

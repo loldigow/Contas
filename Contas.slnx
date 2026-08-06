@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Contas/Contas.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="Core/Core.csproj" Id="d8283559-d237-44ab-9429-5d5a72e18bee" />
+  <Project Path="RealmDB/RealmDB.csproj" Id="50c064da-8041-4526-9cb8-7a47126bce85" />
+  <Project Path="SQLiteDB/SQLiteDB.csproj" Id="07fc7713-4f71-436b-9ab7-0959c3697551" />
+</Solution>

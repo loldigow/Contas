@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mopup:PopupPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                 xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
+                 xmlns:tipoItem="clr-namespace:Contas.AppCore.Controles"
+                 xmlns:mopup="clr-namespace:Mopups.Pages;assembly=Mopups" 
+                 x:Name="PickerPopupWidget" 
+                 x:Class="Contas.AppCore.Controles.PickerPopup">
+    
+    <Grid RowDefinitions="20,*,20" ColumnDefinitions="15,*,15">
+        <Border Padding="15" BackgroundColor="{AppThemeBinding Light='#1E1E1E', Dark='#1C1C1C'}" Grid.Row="1" Grid.Column="1">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,15,15" />
+            </Border.StrokeShape>
+            <Grid RowDefinitions="auto,*, auto">
+                <StackLayout Grid.Row="0">
+                    <controles:AppLabel
+             x:Name="LabelDefaultTitulo"
+             Margin="10"
+             FontAttributes="Bold"
+             FontSize="18"
+             HorizontalTextAlignment="Start"
+             Text="{Binding Source={x:Reference PickerPopupWidget}, Path=Titulo}" />
+
+                    <Grid ColumnDefinitions="*,auto">
+                        <controles:AppEntry
+                                 x:Name="InputDescricao"
+                                 Grid.Column="0" 
+                                 LabelTexto="Descrição" />
+                        <Button
+                                 x:Name="BotaoSearch"
+                                 Grid.Column="1"  />
+                    </Grid>
+                </StackLayout>
+                <StackLayout Grid.Row="1" Margin="10">
+                    <BoxView
+             Margin="0,10,0,0"
+             BackgroundColor="#6d7476"
+             HeightRequest="1" />
+                    <CollectionView x:Name="CollectionViewElementos" Margin="0">
+                        <CollectionView.EmptyView>
+                            <Label HorizontalTextAlignment="Center" Text="Nenhum registro aqui" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="tipoItem:ElementoPickerViewModel">
+                                <StackLayout>
+                                    <controles:AppLabel  Margin="0,15"
+                                                         FontSize="15"
+                                                         HorizontalTextAlignment="Start"
+                                                         Text="{Binding DescricaoElemento}">
+                                        <controles:AppLabel.GestureRecognizers>
+                                            <TapGestureRecognizer CommandParameter="{Binding .}" Tapped="TapGestureRecognizer_Tapped" />
+                                        </controles:AppLabel.GestureRecognizers>
+                                    </controles:AppLabel>
+                                    <BoxView BackgroundColor="#6d7476" HeightRequest="1" />
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+                <StackLayout Grid.Row="2">
+                    <Button Clicked="Botao_Tapped" Text="Voltar" />
+                </StackLayout>
+            </Grid>
+        </Border>
+    </Grid>
+
+</mopup:PopupPage>

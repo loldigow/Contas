@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:BaseView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             NavigationPage.HasNavigationBar="False"
+             x:Class="Contas.AppCore.Controles.Sample.PopupSample"
+             xmlns:viewModel="clr-namespace:Contas.AppCore.Controles.Sample" 
+             xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
+             xmlns:view="clr-namespace:Contas.AppCore.Views" 
+             Title="PopupSample">
+    <view:BaseView.BindingContext>
+        <viewModel:PopupSampleViewModel />
+    </view:BaseView.BindingContext>
+    <VerticalStackLayout VerticalOptions="Center" Spacing="15" Padding="15">
+        <controles:AppLabel 
+            Text="Welcome to .NET MAUI!"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+        <Button Text="Sucesso" Command="{Binding SucessoCommand}"/>
+        <Button Text="Alerta" Command="{Binding AlertaCommand}"/>
+        <Button Text="Erro" Command="{Binding ErroCommand}"/>
+    </VerticalStackLayout>
+</view:BaseView>

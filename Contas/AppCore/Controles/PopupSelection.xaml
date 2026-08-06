@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mopup:PopupPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Contas.AppCore.Controles.PopupSelection"
+             xmlns:controles="clr-namespace:Contas.AppCore.Controles"
+             x:Name="PopupSelectionView"
+             xmlns:mopup="clr-namespace:Mopups.Pages;assembly=Mopups" 
+ >
+    <Grid RowDefinitions="*,auto">
+        <Border
+        Grid.Row="1"
+        Padding="10"
+        BackgroundColor="{AppThemeBinding Light='#FFFFFF',
+                                          Dark='#283138'}">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,0,0" />
+            </Border.StrokeShape>
+            <StackLayout Spacing="15">
+
+                <controles:AppLabel
+                x:Name="LabelDefaultTitulo"
+                Margin="10"
+                FontAttributes="Bold"
+                FontSize="Title"
+                TextColor="Black"
+                HorizontalTextAlignment="Start" />
+                <controles:AppLabel
+                x:Name="LabelDefaultMensagem"
+                Margin="10"
+                    TextColor="Black"
+                    FontSize="Subtitle"
+                FontAttributes="Bold" 
+                HorizontalTextAlignment="Start" />
+                <StackLayout BindableLayout.ItemsSource="{Binding Source={x:Reference PopupSelectionView}, Path=Opcoes}" Spacing="5">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Button 
+                                BackgroundColor="{Binding CorBotao}"
+                                Command="{Binding Commando}"
+                                CommandParameter="{Binding OpcaoPorperty}"
+                                Text="{Binding Decricao}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </StackLayout>
+            </StackLayout>
+        </Border>
+    </Grid>
+</mopup:PopupPage>
