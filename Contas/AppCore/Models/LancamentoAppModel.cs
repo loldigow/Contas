@@ -35,6 +35,7 @@ namespace Contas.AppCore.Models
             Valor = lancamento.Valor;
             Data = lancamento.Data;
             TipoLancamento = lancamento.TipoLancamento;
+            Bai
         }
     }
 }

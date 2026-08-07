@@ -2,7 +2,7 @@ using Mopups.Services;
 
 namespace Contas.AppCore.Controles;
 
-public partial class AppPopupPage : Mopups.Pages.PopupPage
+public partial class AppPopupPage : BasePopup
 {
 	public AppPopupPage(string titulo, string mensagem, TipoPopup tipoDePopup)
 	{

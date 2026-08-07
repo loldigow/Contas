@@ -20,11 +20,11 @@
                                     Margin="10"
                                     FontAttributes="Bold"
                                     FontSize="Title"
-                                    TextColor="{AppThemeBinding Dark='White', Light='White'}"
+                                    TextColor="{AppThemeBinding Dark='White', Light='Black'}"
                                     HorizontalTextAlignment="Start" />
                 <controles:AppLabel x:Name="LabelDefaultMensagem"
                                     Margin="10"
-                                        TextColor="{AppThemeBinding Dark='White', Light='White'}"
+                                        TextColor="{AppThemeBinding Dark='White', Light='Black'}"
                                         FontSize="Subtitle"
                                     FontAttributes="Bold" 
                                     HorizontalTextAlignment="Start" />
@@ -36,8 +36,9 @@
                         </Border.StrokeShape>
                         <Entry  Grid.Column="0"
                                 Margin="1,5,0,0"
-                                TextColor="{AppThemeBinding Dark='White', Light='White'}"
+                                TextColor="{AppThemeBinding Dark='White', Light='Black'}"
                                 x:Name="EntryNumerico"
+                                FontSize="20"
                                 Keyboard="Numeric"
                                 BackgroundColor="Transparent"  
                                 HorizontalTextAlignment="Start"  

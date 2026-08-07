@@ -4,6 +4,9 @@ namespace Core.Interfaces.Services
 {
     public interface ICadastroLancamentoService
     {
-        Task<int> SalveAsync(Lancamento lancamento);
+        Task<int> SalveAsync(Lancamento lancamentos );
+        Task<int> SalveAsync(List<Lancamento> lancamentos );
+        Task<int> BaixeLancamento(Lancamento lancamento);
+        Task<int> ExcluaLancamento(string idLancamento);
     }
 }

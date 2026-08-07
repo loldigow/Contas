@@ -4,64 +4,149 @@
              x:Class="Contas.AppCore.Views.CadastroLancamentoPage"
              xmlns:view="clr-namespace:Contas.AppCore.Views" 
              xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
+             xmlns:model="clr-namespace:Contas.AppCore.Models" 
              x:Name="CadastroTelaWidget"  
              NavigationPage.HasNavigationBar="False"
              xmlns:controles="clr-namespace:Contas.AppCore.Controles"  
              x:DataType="viewModel:CadastroLancamentoViewModel" >
     <Grid RowDefinitions="*,auto" >
 
-        <VerticalStackLayout Spacing="10" Grid.Row="0" Padding="10">
-            <controles:AppLabel Text="{Binding NomeTela}" FontSize="Title"/>
-            <controles:AppEntry TextColor="White" LabelTexto="Nome" Texto="{Binding LancamentoAppModel.Nome}" InputEnabled="{Binding EhTelaEditavel}"  />
-            <Grid ColumnDefinitions="*,10,*">
+        <ScrollView  Grid.Row="0">
+            <VerticalStackLayout Spacing="10" Padding="10">
+                <controles:AppLabel Text="{Binding NomeTela}" FontSize="Title"/>
+                <controles:AppEntry TextColor="White" LabelTexto="Nome" Texto="{Binding LancamentoAppModel.Nome}" InputEnabled="{Binding Editavel}"  />
+                <Grid ColumnDefinitions="*,10,*">
 
-                <Grid Grid.Column="0">
+                    <Grid Grid.Column="0">
+                        <Border BackgroundColor="Transparent">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <!--<Border.GestureRecognizers>
+                                <TapGestureRecognizer/>
+                            </Border.GestureRecognizers>-->
+                            <DatePicker VerticalOptions="Center" Date="{Binding LancamentoAppModel.Data, Mode=TwoWay}" TextColor="White" IsEnabled="{Binding Editavel}" />
+
+                        </Border>
+                        <controles:AppLabel x:Name="LabelText"
+                                            Margin="5,0"
+                                            Padding="5,0"
+                                            BackgroundColor="{AppThemeBinding Light='#1e1e1e',
+                                                                  Dark='#1c1c1c'}"
+                                            HorizontalOptions="Start"
+                                            Text="Data"
+                                            FontSize="Micro"
+                                            VerticalOptions="Start" />
+                    </Grid>
+
+                    <controles:NumericInput TextColor="White" Grid.Column="2" InputEnabled="{Binding Editavel}"  Texto="{Binding LancamentoAppModel.Valor }" LabelTexto="Valor"  />
+                </Grid>
+                <controles:AppEntry TextColor="White" LabelTexto="Observação" Texto="{Binding LancamentoAppModel.Observacao}" InputEnabled="{Binding Editavel}"    HeightRequest="100"/>
+
+                <controles:MyPicker
+                                DisplayMebmer="Descricao"
+                                FilterCommand="{Binding FiltraTipoDeConta}"
+                                LabelTexto="Tipo de contas"
+                                MyPickerEnabled="{Binding PodeMudarTipoDeLancamento}"
+                                OnItemChanged="{Binding AoTrocarTipoDeContaCommand}"
+                                Valor="{Binding LancamentoAppModel.TipoLancamento}" />
+
+                <Grid IsVisible="{Binding PodeParcelar}">
                     <Border BackgroundColor="Transparent">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>
-                        <!--<Border.GestureRecognizers>
-                            <TapGestureRecognizer/>
-                        </Border.GestureRecognizers>-->
-                        <DatePicker VerticalOptions="Center" Date="{Binding LancamentoAppModel.Data, Mode=TwoWay}" TextColor="White" IsEnabled="{Binding EhTelaEditavel}" />
+                        <StackLayout>
 
+
+                            <Grid ColumnDefinitions="auto,auto, auto"  >
+                                <controles:FontAwesome Padding="10,0" Grid.Row="0" Icon="Minus" Grid.Column="0" VerticalTextAlignment="Center" >
+                                    <controles:FontAwesome.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding AdicioneParcelaCommand}" CommandParameter="-"/>
+                                    </controles:FontAwesome.GestureRecognizers>
+                                </controles:FontAwesome>
+
+                                <Entry Grid.Column="1"
+                                   Margin="1,5,0,0"
+                                   BackgroundColor="Transparent"  
+                                   HorizontalTextAlignment="Center" 
+                                   Text="{Binding Parcelas}" 
+                                   Grid.Row="0"
+                                   FontSize="15"
+                                   TextColor="White"
+                                   VerticalTextAlignment="Center" />
+
+                                <controles:FontAwesome Padding="10,0" Icon="Plus" Grid.Column="2" VerticalTextAlignment="Center" Grid.Row="0" >
+                                    <controles:FontAwesome.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding AdicioneParcelaCommand}" CommandParameter="+"/>
+                                    </controles:FontAwesome.GestureRecognizers>
+                                </controles:FontAwesome>
+
+
+                            </Grid>
+                            <StackLayout BindableLayout.ItemsSource="{Binding ParcelaAppModels}"   >
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="model:ParcelaAppModel">
+                                        <Grid ColumnDefinitions="*,auto"  >
+                                            <controles:AppLabel VerticalTextAlignment="Center" Margin="15,0" HorizontalOptions="Fill" Grid.Column="0" Text="{Binding Parcela, StringFormat='{0}ª'}" TextColor="White" />
+                                            <DatePicker Grid.Column="1" Date="{Binding Data}" Margin="15,0"  TextColor="White" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </StackLayout>
+
+                        </StackLayout>
                     </Border>
-                    <controles:AppLabel x:Name="LabelText"
-                                        Margin="5,0"
+                    <controles:AppLabel  Margin="5,0"
                                         Padding="5,0"
                                         BackgroundColor="{AppThemeBinding Light='#1e1e1e',
                                                               Dark='#1c1c1c'}"
                                         HorizontalOptions="Start"
-                                        Text="Data"
-                                        FontSize="Micro"
+                                                    FontSize="Micro"
+                                        Text="Parcelas"
                                         VerticalOptions="Start" />
                 </Grid>
 
-                <controles:NumericInput TextColor="White" Grid.Column="2" InputEnabled="{Binding EhTelaEditavel}"  Texto="{Binding LancamentoAppModel.Valor }" LabelTexto="Valor"  />
-            </Grid>
-            <controles:AppEntry TextColor="White" LabelTexto="Observação" Texto="{Binding LancamentoAppModel.Observacao}" InputEnabled="{Binding EhTelaEditavel}"    HeightRequest="100"/>
-
-            <controles:MyPicker
-                            DisplayMebmer="Descricao"
-                            FilterCommand="{Binding FiltraTipoDeConta}"
-                            LabelTexto="Tipo de contas"
-                            MyPickerEnabled="{Binding EhTelaEditavel}"
-                            OnItemChanged="{Binding AoTrocarTipoDeContaCommand}"
-                            Valor="{Binding LancamentoAppModel.TipoLancamento}" />
-            <!---->
 
 
-        </VerticalStackLayout>
+
+                <controles:AppLabel 
+                        Margin="5,0"
+                        Padding="5,0"
+                        TextColor="#279646"
+                        HorizontalOptions="Start"
+                        Text="Baixado"
+                        IsVisible="{Binding Baixado}"
+                        VerticalOptions="Start" />
+
+
+            </VerticalStackLayout>
+        </ScrollView>
         <controles:AppBorder Grid.Row="2" >
             <controles:AppBorder.StrokeShape>
                 <RoundRectangle CornerRadius="15,15,0,0" />
             </controles:AppBorder.StrokeShape>
 
             <StackLayout Spacing="5" Padding="10">
-                <Button Text="Salvar"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.SalveCommand}" IsVisible="{Binding EhTelaEditavel}"   />
-                <Button Text="Baixar"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.BaixeCommand}" IsVisible="{Binding EhBaixavel}"   />
-                <Button Text="Editar"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.HabiliteEdicaoCommand}" IsVisible="{Binding EhTelaEditavel, Converter={x:StaticResource InvertedBoolConverter}}"   /> 
-                <Button Text="{Binding DescricaoCancelarVoltar}"   Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.VolteCommand}"  />
+                <Button Text="Excluir"   
+                        Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.ExcluaCommand}" 
+                        IsVisible="{Binding BotaoExcluirVisivel}"   />
+
+                <Button Text="Salvar"   
+                        Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.SalveCommand}" 
+                        IsVisible="{Binding BotaoSalvarVisivel}"   />
+
+                <Button Text="Baixar"   
+                        Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.BaixeCommand}" 
+                        IsVisible="{Binding BotaoBaixarVisivel}"   />
+
+                <Button Text="Editar"   
+                        Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.HabiliteEdicaoCommand}" 
+                        IsVisible="{Binding BotaoEditarVisivel}"   />
+
+                <Button Text="{Binding DescricaoCancelarVoltar}"   
+                        Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.VolteCommand}"  />
+
             </StackLayout>
 
         </controles:AppBorder>

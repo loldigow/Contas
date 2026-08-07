@@ -11,6 +11,7 @@ namespace SQLiteDB.SQLiteModels
         public decimal Valor { get; set; }
         public DateTime DataLancamento { get; set; }
         public bool Baixado { get; set; }
+        public decimal ValorBaixa { get; set; }
         public TipoDeContaEnum TipoLancamento { get; set; }
     }
 }

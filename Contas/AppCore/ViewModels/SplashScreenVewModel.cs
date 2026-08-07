@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Contas.AppCore.Attributes;
-using Contas.AppCore.Controles.Sample;
+using Contas.AppCore.Controles; 
 using Contas.AppCore.Views;
-using Core.Interfaces.Repository;
+using Core.Interfaces.Repository; 
 
 namespace Contas.AppCore.ViewModels
 {
@@ -17,13 +17,23 @@ namespace Contas.AppCore.ViewModels
         [Dependent]
         IBancoRepository _bancoRepository { get; set; }
 
-        public override async Task OnAppearingAsync(object parametros)
+        public async Task  CarregueAplicacao()
         {
-            var versaoDoBanco = _bancoRepository.ObtenhaVersao();
-            Versao = versaoDoBanco;
-            await _bancoRepository.CarregueMigrationAsync();
-            await Task.Delay(2000);
-            App.Current.MainPage = new NavigationPage(new ResumoPage());
-        }
+            try
+            {
+                var versaoDoBanco = _bancoRepository.ObtenhaVersao();
+                Versao = versaoDoBanco;
+                await _bancoRepository.CarregueMigrationAsync();
+                await Task.Delay(2000);
+                var resumoPage = new ResumoPage();
+                App.Current.MainPage = new NavigationPage(resumoPage);
+                var dindable = resumoPage.BindingContext as ResumoViewModel;
+                await dindable.CarregueContasDoMes();
+            }
+            catch (Exception e)
+            {
+                await AppPopupPage.ShowErro("Atenção", e.Message);
+            }
+        } 
     }
 }

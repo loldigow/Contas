@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<mopup:PopupPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<controles:BasePopup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Contas.AppCore.Controles.AppPopupPage"
-             xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
-             xmlns:mopup="clr-namespace:Mopups.Pages;assembly=Mopups"  >
+             xmlns:controles="clr-namespace:Contas.AppCore.Controles"    
+                 >
     <controles:AppBorder Grid.Row="2" VerticalOptions="Center" BackgroundColor="White" Margin="15">
         <controles:AppBorder.StrokeShape>
             <RoundRectangle CornerRadius="10" />
@@ -14,4 +14,4 @@
             <Button Text="Fechar" x:Name="Botao" Clicked="Botao_Clicked"/>
         </StackLayout>
     </controles:AppBorder>
-</mopup:PopupPage>
+</controles:BasePopup>

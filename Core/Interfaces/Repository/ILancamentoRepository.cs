@@ -6,5 +6,7 @@ namespace Core.Interfaces.Repository
     { 
         Task<List<Lancamento>> ObtenhaLancamentosDoMes(int mes, int ano);   
         Task<int> SalveAsync(Lancamento lancamento); 
+        Task<int> BaixeLancamento(Lancamento lancamento);
+        Task<int> ExcluaLancamento(string idLancamento);
     }
 }

@@ -1,4 +1,5 @@
-﻿using Contas.AppCore.Views;
+﻿using Contas.AppCore.ViewModels;
+using Contas.AppCore.Views;
 
 namespace Contas
 {
@@ -9,11 +10,10 @@ namespace Contas
         {
             InitializeComponent();
             ServiceProvider = serviceProvider;
-        }
-
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new SplashScreen());
-        }
+            var splash = new SplashScreen();
+            App.Current.MainPage = splash;
+            var viewModel = splash.BindingContext as SplashScreenVewModel;
+            viewModel.CarregueAplicacao();
+        } 
     }
 }

@@ -6,6 +6,7 @@ using Contas.AppCore.Models;
 using Core.Enumeradores;
 using Core.Interfaces.Services;
 using Core.Model;
+using System.Collections.ObjectModel;
 
 namespace Contas.AppCore.ViewModels
 {
@@ -15,13 +16,36 @@ namespace Contas.AppCore.ViewModels
         string nomeTela;
 
         [ObservableProperty]
-        bool ehTelaEditavel;
+        bool editavel;
 
         [ObservableProperty]
-        bool ehBaixavel;
+        bool botaoEditarVisivel;
+
+        [ObservableProperty]
+        bool botaoBaixarVisivel;
+
+        [ObservableProperty]
+        bool botaoSalvarVisivel;
+
+        [ObservableProperty]
+        bool botaoExcluirVisivel;
+
+        [ObservableProperty]
+        bool podeMudarTipoDeLancamento;
 
         [ObservableProperty]
         LancamentoAppModel lancamentoAppModel;
+
+        [ObservableProperty]
+        bool baixado;
+
+        [ObservableProperty]
+        bool podeParcelar;
+
+        [ObservableProperty]
+        int parcelas;
+
+        public ObservableCollection<ParcelaAppModel> ParcelaAppModels { get; set; } = new ObservableCollection<ParcelaAppModel>();
 
         public Array TipoLancamentoItems => Enum.GetValues(typeof(TipoDeContaEnum));
 
@@ -33,8 +57,6 @@ namespace Contas.AppCore.ViewModels
         {
             NomeTela = "Cadastro lançamento";
             DescricaoCancelarVoltar = "Voltar";
-            EhTelaEditavel = false;
-            EhBaixavel = false;
         }
 
         [ObservableProperty]
@@ -60,16 +82,36 @@ namespace Contas.AppCore.ViewModels
         };
 
         [RelayCommand]
-        async void AoTrocarTipoDeConta(object tipoDeContaObject)
+        void AoTrocarTipoDeConta(object tipoDeContaObject)
         {
-            //if (tipoDeContaObject is TipoDeContaEnum enumerador)
-            //{
-            //    PodeParcelar = enumerador == TipoDeContaEnum.Despesa && EstaEditando;
-            //}
-            //else
-            //{
-            //    PodeParcelar = false;
-            //}
+            if (tipoDeContaObject is TipoDeContaEnum enumerador)
+            {
+                PodeParcelar = enumerador == TipoDeContaEnum.Saida && string.IsNullOrEmpty(LancamentoAppModel.ID);
+                if (!PodeParcelar)
+                {
+                    ParcelaAppModels.Clear();
+                    Parcelas = 1;
+                }
+            }
+        }
+
+        [RelayCommand]
+        void AdicioneParcela(string parametro)
+        {
+            if (parametro == "+")
+            {
+                Parcelas++;
+                ParcelaAppModels.Add(new ParcelaAppModel()
+                {
+                    Data = DateTime.Now.AddMonths(Parcelas -1),
+                    Parcela = Parcelas
+                });
+            }
+            else if (ParcelaAppModels.Count > 1)
+            {
+                Parcelas--;
+                ParcelaAppModels.RemoveAt(ParcelaAppModels.Count - 1);
+            }
         }
 
 
@@ -81,12 +123,25 @@ namespace Contas.AppCore.ViewModels
                 {
                     LancamentoAppModel = new LancamentoAppModel(lancamento);
                     NomeTela = lancamento.Nome;
-                    EhTelaEditavel = false; ;
-                    EhBaixavel = !lancamento.Baixado; ;
+                    BotaoExcluirVisivel = true;
+                    BotaoEditarVisivel = !lancamento.Baixado;
+                    BotaoSalvarVisivel = false;
+                    PodeMudarTipoDeLancamento = false;
+                    Baixado = lancamento.Baixado;
+                    BotaoBaixarVisivel = lancamento.TipoLancamento == TipoDeContaEnum.Saida && !lancamento.Baixado;
+                    Editavel = false;
+
                 }
                 else
                 {
-                    EhTelaEditavel = true;
+                    PodeParcelar = false;
+                    BotaoExcluirVisivel = false;
+                    BotaoEditarVisivel = false;
+                    BotaoSalvarVisivel = true;
+                    BotaoBaixarVisivel = false;
+                    Editavel = true;
+                    PodeMudarTipoDeLancamento = true;
+                    Baixado = false;
                     LancamentoAppModel = new LancamentoAppModel()
                     {
                         Data = DateTime.Now,
@@ -99,23 +154,26 @@ namespace Contas.AppCore.ViewModels
         [RelayCommand]
         async Task Baixe()
         {
-            var opcaoDeEdicao = await PopupSelection.Select<SimNaoEnum>("Confirmar", "Deseja Dar baixa no lancamento");
-            var valorBaixa = await NumericPopup.ColeteDecimal("Baixa de lançamento", "Digite o valor total da baixa, este valor nao altera o valor da conta", LancamentoAppModel.Valor);
-            if(opcaoDeEdicao == SimNaoEnum.SIM && valorBaixa != null)
-            {
-
-            }
-            
             try
             {
-                if(opcaoDeEdicao == SimNaoEnum.SIM)
+                var opcaoDeEdicao = await PopupSelection.Select<SimNaoEnum>("Confirmar", "Deseja Dar baixa no lancamento");
+                var valorBaixa = await NumericPopup.ColeteDecimal("Baixa de lançamento", "Digite o valor total da baixa, este valor nao altera o valor da conta", LancamentoAppModel.Valor);
+                if (opcaoDeEdicao == SimNaoEnum.SIM && valorBaixa != null)
                 {
-
                     var lancamento = new Lancamento()
                     {
-                        ID = LancamentoAppModel.ID
+                        ID = LancamentoAppModel.ID,
+                        Baixado = true,
+                        ValorBaixa = valorBaixa.Value
                     };
-                    //await _cadastroLancamentoService.BaixeLancamento();
+                    await _cadastroLancamentoService.BaixeLancamento(lancamento);
+                    Baixado = true;
+
+                    await AppPopupPage.ShowSucesso("Sucesso", "Baixa realizada");
+
+                    BotaoBaixarVisivel = false;
+                    BotaoEditarVisivel = false;
+
                 }
             }
             catch (Exception e)
@@ -127,6 +185,7 @@ namespace Contas.AppCore.ViewModels
         [RelayCommand]
         async Task Salve()
         {
+            var loadingPopup = new LoadingPage();
             try
             {
                 var opcaoDeEdicao = await PopupSelection.Select<SimNaoEnum>("Confirmar", "Deseja salvar o lançamento") ?? SimNaoEnum.NAO;
@@ -142,26 +201,78 @@ namespace Contas.AppCore.ViewModels
                     return;
                 }
 
-                var lancamento = new Lancamento()
-                {
-                    ID = LancamentoAppModel.ID,
-                    Nome = LancamentoAppModel.Nome,
-                    Descricao = LancamentoAppModel.Observacao,
-                    Valor = LancamentoAppModel.Valor,
-                    Data = LancamentoAppModel.Data,
-                    TipoLancamento = LancamentoAppModel.TipoLancamento,
-                    Baixado = false
-                };
+                await loadingPopup.Show();
 
-                if (await _cadastroLancamentoService.SalveAsync(lancamento) == 1)
+                if (ParcelaAppModels.Any())
                 {
-                    await AppPopupPage.ShowSucesso("Sucesso", "Lançamento salvo com sucesso");
+                    int contador = 1;
+                    var listaDeLancamentos = new List<Lancamento>
+                    {
+                        new Lancamento()
+                        { 
+                            Nome = $"{LancamentoAppModel.Nome} ({contador}/{ParcelaAppModels.Count})",
+                            Descricao = LancamentoAppModel.Observacao,
+                            Valor = LancamentoAppModel.Valor,
+                            Data = LancamentoAppModel.Data,
+                            TipoLancamento = LancamentoAppModel.TipoLancamento,
+                            Baixado = false
+                        }
+                    };
+
+                    foreach (var parcela in ParcelaAppModels)
+                    {
+                        listaDeLancamentos.Add(new Lancamento()
+                        { 
+                            Nome = $"{LancamentoAppModel.Nome} ({++contador}/{ParcelaAppModels.Count})",
+                            Descricao = LancamentoAppModel.Observacao,
+                            Valor = LancamentoAppModel.Valor,
+                            Data = parcela.Data,
+                            TipoLancamento = LancamentoAppModel.TipoLancamento,
+                            Baixado = false
+                        });
+                        contador++;
+                    }
+
+                    if (await _cadastroLancamentoService.SalveAsync(listaDeLancamentos) == contador)
+                    {
+                        await AppPopupPage.ShowSucesso("Sucesso", "Lançamentos salvo com sucesso");
+                    }
                 }
+                else
+                {
+                    var lancamento = new Lancamento()
+                    {
+                        ID = LancamentoAppModel.ID,
+                        Nome = LancamentoAppModel.Nome,
+                        Descricao = LancamentoAppModel.Observacao,
+                        Valor = LancamentoAppModel.Valor,
+                        Data = LancamentoAppModel.Data,
+                        TipoLancamento = LancamentoAppModel.TipoLancamento,
+                        Baixado = false
+                    };
+
+                    if (await _cadastroLancamentoService.SalveAsync(lancamento) == 1)
+                    {
+                        await AppPopupPage.ShowSucesso("Sucesso", "Lançamento salvo com sucesso");
+                    }
+
+                    LancamentoAppModel.ID = lancamento.ID;
+                    BotaoBaixarVisivel = !lancamento.Baixado;
+                } 
+                BotaoExcluirVisivel = true;
+                BotaoEditarVisivel = true;
+                BotaoSalvarVisivel = false;
+                Editavel = false;
+                DescricaoCancelarVoltar = "Voltar";
 
             }
             catch (Exception ex)
             {
                 await AppPopupPage.ShowErro("Erro", ex.Message);
+            }
+            finally
+            {
+                await loadingPopup.Close();
             }
         }
 
@@ -180,7 +291,7 @@ namespace Contas.AppCore.ViewModels
         {
             if (DescricaoCancelarVoltar == "Cancelar")
             {
-                EhTelaEditavel = !EhTelaEditavel;
+                //PodeEditar = !PodeEditar;
                 DescricaoCancelarVoltar = "Voltar";
                 return;
             }
@@ -190,8 +301,27 @@ namespace Contas.AppCore.ViewModels
         [RelayCommand]
         async Task HabiliteEdicao()
         {
-            EhTelaEditavel = !EhTelaEditavel;
+            BotaoExcluirVisivel = false;
+            BotaoEditarVisivel = false;
+            BotaoSalvarVisivel = true;
+            BotaoBaixarVisivel = false;
+            Editavel = true;
             DescricaoCancelarVoltar = "Cancelar";
+        }
+
+        [RelayCommand]
+        async Task Exclua()
+        {
+            var opcaoDeEdicao = await PopupSelection.Select<SimNaoEnum>("Confirmar", "Deseja realmente excluir este lançamento") ?? SimNaoEnum.NAO;
+
+            if (opcaoDeEdicao == SimNaoEnum.NAO)
+            {
+                return;
+            }
+
+            await _cadastroLancamentoService.ExcluaLancamento(LancamentoAppModel.ID);
+            await AppPopupPage.ShowSucesso("Sucesso", "Lançamento excluido com sucesso");
+            await Page.Navigation.PopAsync();
         }
     }
 }

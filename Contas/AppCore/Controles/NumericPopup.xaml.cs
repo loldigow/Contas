@@ -37,8 +37,8 @@ public partial class NumericPopup : Mopups.Pages.PopupPage
     {
         if (decimal.TryParse(EntryNumerico.Text, out decimal valorConvertido))
         {
-            _taskCompletionSource.SetResult(valorConvertido);
             await Mopups.Services.MopupService.Instance.PopAsync();
+            _taskCompletionSource.SetResult(valorConvertido);
 
         }
         else

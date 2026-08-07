@@ -4,6 +4,7 @@ namespace Contas.AppCore.Views
 {
     public partial class BaseView : ContentPage
     {
+        public EventHandler<EventArgs> PageClosed;
         protected object Parametros { get; set; }
         public BaseView(object parametro = null)
         {
@@ -21,5 +22,13 @@ namespace Contas.AppCore.Views
                 viewModel.OnAppearingAsync(Parametros);
             }
         }
+
+        protected override void OnDisappearing()
+        {
+            base.OnDisappearing();
+            PageClosed?.Invoke(this, new EventArgs());
+        }
     }
+
+     
 }

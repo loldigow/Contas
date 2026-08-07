@@ -69,6 +69,9 @@ namespace SQLiteDB.Migrations
                     b.Property<decimal>("Valor")
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("ValorBaixa")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.ToTable("Lancamento", (string)null);

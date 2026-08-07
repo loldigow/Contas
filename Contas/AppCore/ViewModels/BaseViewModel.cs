@@ -9,6 +9,9 @@ namespace Contas.AppCore.ViewModels
 {
     public partial class BaseViewModel : ObservableObject
     {
+        [ObservableProperty]
+        bool carregando;
+
         public Page Page { get; set;  }
 
         public BaseViewModel()
@@ -38,6 +41,6 @@ namespace Contas.AppCore.ViewModels
         public virtual Task OnAppearingAsync(object parametro)
         {
             return Task.CompletedTask;
-        }
+        } 
     }
 }

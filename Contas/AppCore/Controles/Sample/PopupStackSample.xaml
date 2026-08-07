@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:BaseView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:viewModel="clr-namespace:Contas.AppCore.Controles.Sample"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:controles="clr-namespace:Contas.AppCore.Controles"
+               xmlns:view="clr-namespace:Contas.AppCore.Views"
+               Padding="15"
+               x:Class="Contas.AppCore.Controles.Sample.PopupStackSample"
+               Title="PopupStackSample">
+  <view:BaseView.BindingContext>
+    <viewModel:PopupStackSampleViewModel />
+  </view:BaseView.BindingContext>
+
+  <VerticalStackLayout Padding="20" Spacing="16" VerticalOptions="Center">
+    <controles:AppLabel Text="Página de teste: Popups em pilha" HorizontalOptions="Center" />
+
+    <Button Text="Iniciar processo (simular carga)" Command="{Binding IniciarProcessoCommand}" />
+
+    <Button Text="Abrir popup manual" Command="{Binding AbrirPopupCommand}" />
+
+    <controles:AppLabel Text="{Binding Status}" HorizontalOptions="Center" />
+  </VerticalStackLayout>
+</view:BaseView>

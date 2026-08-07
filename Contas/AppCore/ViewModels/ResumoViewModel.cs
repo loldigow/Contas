@@ -16,7 +16,7 @@ namespace Contas.AppCore.ViewModels
 
         [Dependent]
         IRelatorioMesService _relatorioMesService { get; set; }
-         
+
         public ResumoViewModel()
         {
             Data = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
@@ -45,35 +45,40 @@ namespace Contas.AppCore.ViewModels
         {
             int numero = direcao == "+" ? 1 : -1;
             Data = Data.AddMonths(numero);
-            await CarregueContasDoMes();
-        }
 
-        public override async Task OnAppearingAsync(object parametro)
-        { 
+            var loadingPopup = new LoadingPage();
+            await loadingPopup.Show();
             await CarregueContasDoMes();
+            await loadingPopup.Close(); 
         }
 
         [RelayCommand]
         async Task AbraConta(object itemSelecionado)
         {
+            CadastroLancamentoPage page;
             if (itemSelecionado is DayCard card)
             {
-                var pagina = new CadastroLancamentoPage(card.Lancamento);
-                await Page.Navigation.PushAsync(pagina);
+                page = new CadastroLancamentoPage(card.Lancamento);
             }
             else
             {
-                var pagina = new CadastroLancamentoPage();
-                await Page.Navigation.PushAsync(pagina);
+                page = new CadastroLancamentoPage();
             }
+            page.PageClosed += async (sender, e) =>
+            {
+                var loadingPopup = new LoadingPage();
+                await loadingPopup.Show();
+                await CarregueContasDoMes();
+                await loadingPopup.Close();
+            };
+            await Page.Navigation.PushAsync(page);
         }
 
-        private async Task CarregueContasDoMes()
+        public async Task CarregueContasDoMes()
         {
+            
             try
             {
-
-
                 Cards.Clear();
                 var relatorio = await _relatorioMesService.ObtenhaRelatorioDoMes(Data.Month, Data.Year);
                 var acumulado = relatorio.AcumuladoDoUltimoMes;
@@ -113,17 +118,8 @@ namespace Contas.AppCore.ViewModels
             }
             catch (Exception ex)
             {
-                try
-                {
-
-                    await AppPopupPage.ShowErro("Erro", ex.Message);
-                }
-                catch (Exception e)
-                {
-
-                }
-
-            }
+                await AppPopupPage.ShowErro("Erro", ex.Message);
+            } 
         }
     }
 }
