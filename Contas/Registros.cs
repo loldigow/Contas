@@ -1,11 +1,15 @@
 ﻿using Core.Interfaces.Repository;
 using Core.Interfaces.Services;
 using Core.Services;
-using Microsoft.Maui.Handlers;
 using SQLiteDB.Repository;
 #if ANDROID
+using Microsoft.Maui.Handlers;
 using Android.Content.Res;
 using Microsoft.Maui.Platform;
+#endif
+
+#if IOS
+using UIKit;
 #endif
 
 namespace Contas
@@ -31,6 +35,16 @@ namespace Contas
             {
                 handler.PlatformView.TextCursorDrawable?.SetTint(Android.Graphics.Color.White);
             });
+#endif
+
+#if IOS15_0_OR_GREATER
+//Microsoft.Maui.Handlers.PageHandler.Mapper.AppendToMapping(nameof(ContentPage), (handler, view) =>
+//{
+//    if (view is ContentPage)
+//    {
+//        handler.PlatformView.AdditionalSafeAreaInsets = new UIKit.UIEdgeInsets(0, 0, 0, 0);
+//    }
+//});
 #endif
             return app;
         }

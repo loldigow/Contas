@@ -8,5 +8,6 @@ namespace Core.Interfaces.Services
         Task<int> SalveAsync(List<Lancamento> lancamentos );
         Task<int> BaixeLancamento(Lancamento lancamento);
         Task<int> ExcluaLancamento(string idLancamento);
+        Task<int> ExcluaSerieDeLancamentos(string iDCommandos);
     }
 }

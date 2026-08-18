@@ -23,6 +23,11 @@ namespace Core.Services
             return await _repo.ExcluaLancamento(idLancamento);
         }
 
+        public async Task<int> ExcluaSerieDeLancamentos(string iDCommandos)
+        {
+            return await _repo.ExcluaSerieDeLancamentos(iDCommandos);
+        }
+
         public async Task<int> SalveAsync(Lancamento lancamento)
         {
             if (lancamento.TipoLancamento == Enumeradores.TipoDeContaEnum.Entrada)

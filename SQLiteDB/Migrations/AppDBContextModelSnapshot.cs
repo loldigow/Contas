@@ -52,6 +52,10 @@ namespace SQLiteDB.Migrations
                     b.Property<bool>("Baixado")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("CommandoID")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("DataLancamento")
                         .HasColumnType("TEXT");
 

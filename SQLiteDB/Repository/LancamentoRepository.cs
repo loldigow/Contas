@@ -6,16 +6,18 @@ using System.Runtime.CompilerServices;
 
 namespace SQLiteDB.Repository
 {
-    public class LancamentoRepository :  BaseRepository<LancamentoLiteModel>, ILancamentoRepository
-    { 
+    public class LancamentoRepository : BaseRepository<LancamentoLiteModel>, ILancamentoRepository
+    {  
         public async Task<List<Lancamento>> ObtenhaLancamentosDoMes(int mes, int ano)
         {
-            var inicio = new DateTime(ano, mes, 1);
+             var inicio = new DateTime(ano, mes, 1);
             var fim = inicio.AddMonths(1).AddDays(-1);
-            var query = FormattableStringFactory.Create(@"
+            var query = FormattableStringFactory.Create(@$"
 SELECT 
-*
-FROM LANCAMENTO WHERE DATALANCAMENTO BETWEEN {0} AND {1}", inicio, fim);
+{ObtenhaPropriedadesFromEntity<LancamentoLiteModel>()}
+FROM LANCAMENTO 
+WHERE DATALANCAMENTO BETWEEN {{0}} 
+AND {{1}}", inicio, fim);
             var elements = await _db.Database.SqlQuery<LancamentoLiteModel>(query).ToListAsync();
             return elements.Select(e => new Lancamento
             {
@@ -26,7 +28,8 @@ FROM LANCAMENTO WHERE DATALANCAMENTO BETWEEN {0} AND {1}", inicio, fim);
                 Descricao = e.Descricao,
                 TipoLancamento = e.TipoLancamento,
                 Baixado = e.Baixado,
-                ValorBaixa = e.ValorBaixa
+                ValorBaixa = e.ValorBaixa,
+                CommandoID = e.CommandoID   
             }).ToList();
         }
 
@@ -45,26 +48,22 @@ FROM LANCAMENTO WHERE DATALANCAMENTO BETWEEN {0} AND {1}", inicio, fim);
 
         private async Task<int> UpdateAsync(Lancamento lancamento)
         {
-            var query = @"
-UPDATE LANCAMENTO SET
-NOME = {0},
-DESCRICAO = {1},
-VALOR = {2},
-DATALANCAMENTO = {3},
-TIPOLANCAMENTO = {4},
-BAIXADO = {5}
-WHERE ID = {6}";
-            var queryFormadata = FormattableStringFactory.Create(query, lancamento.Nome, lancamento.Descricao, lancamento.Valor, lancamento.Data, (int)lancamento.TipoLancamento, lancamento.Baixado, lancamento.ID);
-            return await _db.Database.ExecuteSqlAsync(queryFormadata);
+            var oldLancamento = await GetById(lancamento.ID); 
+            if (oldLancamento == null) 
+            {
+                return 0; 
+            }
+
+            var newLancamento = LancamentoLiteModel.FromLancamento(lancamento);
+
+            var updateQuery = CreateUpdateQuery(oldLancamento, newLancamento); 
+            return await _db.Database.ExecuteSqlAsync(updateQuery);
         }
 
         private async Task<int> InsertAsync(Lancamento lancamento)
         {
-            var query = @"
-INSERT INTO LANCAMENTO (ID,NOME,DESCRICAO,VALOR,DATALANCAMENTO,TIPOLANCAMENTO) 
-VALUES ({0},{1},{2},{3},{4},{5})";
-            var queryFormadata = FormattableStringFactory.Create(query, lancamento.ID, lancamento.Nome, lancamento.Descricao, lancamento.Valor, lancamento.Data, (int)lancamento.TipoLancamento);
-            return await _db.Database.ExecuteSqlAsync(queryFormadata);
+            var queryFormadata = CreateInsertQuery(LancamentoLiteModel.FromLancamento(lancamento));
+            return await _db.Database.ExecuteSqlAsync(queryFormadata); 
         }
 
         public async Task<int> BaixeLancamento(Lancamento lancamento)
@@ -82,6 +81,16 @@ WHERE ID = {2}";
         {
             var query = @"DELETE FROM LANCAMENTO WHERE ID = {0}";
             var queryFormadata = FormattableStringFactory.Create(query, idLancamento);
+            return await _db.Database.ExecuteSqlAsync(queryFormadata);
+        }
+
+        public async Task<int> ExcluaSerieDeLancamentos(string iDCommandos)
+        {
+            var query = @"
+DELETE FROM LANCAMENTO
+WHERE COMMANDOID = {0}
+  AND BAIXADO = 0";
+            var queryFormadata = FormattableStringFactory.Create(query, iDCommandos);
             return await _db.Database.ExecuteSqlAsync(queryFormadata);
         }
     }

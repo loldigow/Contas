@@ -16,13 +16,13 @@
                             Margin="1,5,0,0"
                             BackgroundColor="Transparent"
                             Focused="Entry_Focused"
+                            VerticalTextAlignment="Center"
                             TextColor="{Binding Source={x:Reference InputWidget}, Path=TextColor}"
                             HorizontalTextAlignment="Start"
                             IsEnabled="{Binding Source={x:Reference InputWidget}, Path=InputEnabled}"
                             Text="{Binding Source={x:Reference InputWidget}, Path=Texto}"
                             TextChanged="EntryTexto_TextChanged" 
-                            Unfocused="Entry_Unfocused" 
-                            VerticalTextAlignment="End" />
+                            Unfocused="Entry_Unfocused"   />
                         <controles:FontAwesome
                             x:Name="IconClear"
                             Grid.Column="1"

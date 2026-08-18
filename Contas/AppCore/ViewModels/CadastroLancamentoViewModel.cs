@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Contas.AppCore.AppEnum;
 using Contas.AppCore.Attributes;
 using Contas.AppCore.Controles;
 using Contas.AppCore.Models;
@@ -103,7 +104,7 @@ namespace Contas.AppCore.ViewModels
                 Parcelas++;
                 ParcelaAppModels.Add(new ParcelaAppModel()
                 {
-                    Data = DateTime.Now.AddMonths(Parcelas -1),
+                    Data = DateTime.Now.AddMonths(Parcelas - 1),
                     Parcela = Parcelas
                 });
             }
@@ -127,7 +128,7 @@ namespace Contas.AppCore.ViewModels
                     BotaoEditarVisivel = !lancamento.Baixado;
                     BotaoSalvarVisivel = false;
                     PodeMudarTipoDeLancamento = false;
-                    Baixado = lancamento.Baixado;
+                    Baixado = lancamento.Baixado && lancamento.TipoLancamento == TipoDeContaEnum.Saida;
                     BotaoBaixarVisivel = lancamento.TipoLancamento == TipoDeContaEnum.Saida && !lancamento.Baixado;
                     Editavel = false;
 
@@ -209,8 +210,8 @@ namespace Contas.AppCore.ViewModels
                     var listaDeLancamentos = new List<Lancamento>
                     {
                         new Lancamento()
-                        { 
-                            Nome = $"{LancamentoAppModel.Nome} ({contador}/{ParcelaAppModels.Count})",
+                        {
+                            Nome = $"{LancamentoAppModel.Nome} ({contador}/{ParcelaAppModels.Count + 1})",
                             Descricao = LancamentoAppModel.Observacao,
                             Valor = LancamentoAppModel.Valor,
                             Data = LancamentoAppModel.Data,
@@ -222,20 +223,24 @@ namespace Contas.AppCore.ViewModels
                     foreach (var parcela in ParcelaAppModels)
                     {
                         listaDeLancamentos.Add(new Lancamento()
-                        { 
-                            Nome = $"{LancamentoAppModel.Nome} ({++contador}/{ParcelaAppModels.Count})",
+                        {
+                            Nome = $"{LancamentoAppModel.Nome} ({++contador}/{ParcelaAppModels.Count + 1})",
                             Descricao = LancamentoAppModel.Observacao,
                             Valor = LancamentoAppModel.Valor,
                             Data = parcela.Data,
                             TipoLancamento = LancamentoAppModel.TipoLancamento,
                             Baixado = false
                         });
-                        contador++;
                     }
 
                     if (await _cadastroLancamentoService.SalveAsync(listaDeLancamentos) == contador)
                     {
                         await AppPopupPage.ShowSucesso("Sucesso", "Lançamentos salvo com sucesso");
+                        var lancamento = listaDeLancamentos.FirstOrDefault();
+                        LancamentoAppModel.ID = lancamento.ID;
+                        LancamentoAppModel.Lancamento = lancamento;
+                        PodeParcelar = false;
+                        ParcelaAppModels.Clear();
                     }
                 }
                 else
@@ -251,6 +256,12 @@ namespace Contas.AppCore.ViewModels
                         Baixado = false
                     };
 
+                    if (!string.IsNullOrEmpty(LancamentoAppModel.Lancamento?.CommandoID))
+                    {
+
+                        lancamento.CommandoID = LancamentoAppModel.Lancamento.CommandoID;
+                    }
+
                     if (await _cadastroLancamentoService.SalveAsync(lancamento) == 1)
                     {
                         await AppPopupPage.ShowSucesso("Sucesso", "Lançamento salvo com sucesso");
@@ -258,7 +269,7 @@ namespace Contas.AppCore.ViewModels
 
                     LancamentoAppModel.ID = lancamento.ID;
                     BotaoBaixarVisivel = !lancamento.Baixado;
-                } 
+                }
                 BotaoExcluirVisivel = true;
                 BotaoEditarVisivel = true;
                 BotaoSalvarVisivel = false;
@@ -295,7 +306,7 @@ namespace Contas.AppCore.ViewModels
                 DescricaoCancelarVoltar = "Voltar";
                 return;
             }
-            Page.Navigation.PopAsync();
+            await Page.Navigation.PopAsync();
         }
 
         [RelayCommand]
@@ -312,15 +323,32 @@ namespace Contas.AppCore.ViewModels
         [RelayCommand]
         async Task Exclua()
         {
-            var opcaoDeEdicao = await PopupSelection.Select<SimNaoEnum>("Confirmar", "Deseja realmente excluir este lançamento") ?? SimNaoEnum.NAO;
+            var desejaExluir = await PopupSelection.Select<SimNaoEnum>("Confirmar", "Deseja realmente excluir este lançamento") ?? SimNaoEnum.NAO;
 
-            if (opcaoDeEdicao == SimNaoEnum.NAO)
+            if (desejaExluir == SimNaoEnum.NAO)
             {
                 return;
             }
 
-            await _cadastroLancamentoService.ExcluaLancamento(LancamentoAppModel.ID);
-            await AppPopupPage.ShowSucesso("Sucesso", "Lançamento excluido com sucesso");
+            OpcaoExlusaoEnum formaExclusao = OpcaoExlusaoEnum.EXCLUIRREGISTRO;
+            if (!string.IsNullOrEmpty(LancamentoAppModel.Lancamento.CommandoID))
+            {
+                formaExclusao = await PopupSelection.Select<OpcaoExlusaoEnum>("Confirmar", "Este lançamento faz parte de uma série de lançamentos. \r\nDeseja apagar somente este lançamento ou a série inteira? \r\nLançamentos baixados não serão excluidos.") ?? OpcaoExlusaoEnum.EXCLUIRREGISTRO;
+            }
+
+            if (formaExclusao == OpcaoExlusaoEnum.EXCLUIRREGISTRO)
+            {
+                await _cadastroLancamentoService.ExcluaLancamento(LancamentoAppModel.ID);
+                await AppPopupPage.ShowSucesso("Sucesso", "Lançamento excluido com sucesso");
+            }
+
+            if (formaExclusao == OpcaoExlusaoEnum.EXCLUIRSERIE)
+            {
+                await _cadastroLancamentoService.ExcluaSerieDeLancamentos(LancamentoAppModel.Lancamento.CommandoID);
+                await AppPopupPage.ShowSucesso("Sucesso", "Lançamentos excluidos com sucesso");
+            }
+
+
             await Page.Navigation.PopAsync();
         }
     }

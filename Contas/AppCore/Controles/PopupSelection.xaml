@@ -22,22 +22,23 @@
                 Margin="10"
                 FontAttributes="Bold"
                 FontSize="Title"
-                TextColor="Black"
+                TextColor="{AppThemeBinding Dark='white', Light='black'}"
                 HorizontalTextAlignment="Start" />
                 <controles:AppLabel
                 x:Name="LabelDefaultMensagem"
                 Margin="10"
-                    TextColor="Black"
+                    TextColor="{AppThemeBinding Dark='white', Light='black'}"
                     FontSize="Subtitle"
                 FontAttributes="Bold" 
                 HorizontalTextAlignment="Start" />
                 <StackLayout BindableLayout.ItemsSource="{Binding Source={x:Reference PopupSelectionView}, Path=Opcoes}" Spacing="5">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate>
-                            <Button 
+                            <controles:AppButtom 
                                 BackgroundColor="{Binding CorBotao}"
                                 Command="{Binding Commando}"
                                 CommandParameter="{Binding OpcaoPorperty}"
+                                TextColor="{AppThemeBinding Dark='white', Light='white'}"
                                 Text="{Binding Decricao}" />
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>

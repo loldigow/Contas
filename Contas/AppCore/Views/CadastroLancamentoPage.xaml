@@ -6,12 +6,13 @@
              xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
              xmlns:model="clr-namespace:Contas.AppCore.Models" 
              x:Name="CadastroTelaWidget"  
+             SafeAreaEdges="All"
              NavigationPage.HasNavigationBar="False"
              xmlns:controles="clr-namespace:Contas.AppCore.Controles"  
              x:DataType="viewModel:CadastroLancamentoViewModel" >
-    <Grid RowDefinitions="*,auto" >
+    <Grid RowDefinitions="*,auto">
 
-        <ScrollView  Grid.Row="0">
+        <ScrollView  Grid.Row="0" >
             <VerticalStackLayout Spacing="10" Padding="10">
                 <controles:AppLabel Text="{Binding NomeTela}" FontSize="Title"/>
                 <controles:AppEntry TextColor="White" LabelTexto="Nome" Texto="{Binding LancamentoAppModel.Nome}" InputEnabled="{Binding Editavel}"  />
@@ -115,40 +116,39 @@
                         Padding="5,0"
                         TextColor="#279646"
                         HorizontalOptions="Start"
-                        Text="Baixado"
+                        Text="{Binding LancamentoAppModel.Lancamento.ValorBaixa, StringFormat='Baixado por {0:F2}'}"
                         IsVisible="{Binding Baixado}"
                         VerticalOptions="Start" />
 
 
             </VerticalStackLayout>
         </ScrollView>
-        <controles:AppBorder Grid.Row="2" >
+        <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" >
             <controles:AppBorder.StrokeShape>
                 <RoundRectangle CornerRadius="15,15,0,0" />
             </controles:AppBorder.StrokeShape>
 
             <StackLayout Spacing="5" Padding="10">
-                <Button Text="Excluir"   
+                <controles:AppButtom Text="Excluir"    
                         Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.ExcluaCommand}" 
                         IsVisible="{Binding BotaoExcluirVisivel}"   />
 
-                <Button Text="Salvar"   
+                <controles:AppButtom Text="Salvar"   
                         Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.SalveCommand}" 
                         IsVisible="{Binding BotaoSalvarVisivel}"   />
 
-                <Button Text="Baixar"   
+                <controles:AppButtom Text="Baixar"    
                         Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.BaixeCommand}" 
                         IsVisible="{Binding BotaoBaixarVisivel}"   />
 
-                <Button Text="Editar"   
+                <controles:AppButtom Text="Editar"    
                         Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.HabiliteEdicaoCommand}" 
                         IsVisible="{Binding BotaoEditarVisivel}"   />
 
-                <Button Text="{Binding DescricaoCancelarVoltar}"   
+                <controles:AppButtom Text="{Binding DescricaoCancelarVoltar}"    
                         Command="{Binding Source={x:Reference CadastroTelaWidget}, Path=BindingContext.VolteCommand}"  />
 
             </StackLayout>
-
         </controles:AppBorder>
     </Grid>
 </view:BaseView>

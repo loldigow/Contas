@@ -11,7 +11,7 @@
         <StackLayout x:Name="PainelDeSucesso" Padding="15">
             <controles:AppLabel TextColor="Black" FontSize="Title" x:Name="PainelDeSucessoTitulo"/>
             <controles:AppLabel TextColor="Black" FontSize="Subtitle" x:Name="PainelDeSucessoMensagem" Padding="0,25"/>
-            <Button Text="Fechar" x:Name="Botao" Clicked="Botao_Clicked"/>
+            <Button Text="Fechar" TextColor="White" x:Name="Botao" Clicked="Botao_Clicked"/>
         </StackLayout>
     </controles:AppBorder>
 </controles:BasePopup>

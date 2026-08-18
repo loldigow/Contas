@@ -21,7 +21,8 @@ namespace Contas.AppCore.Models
         [ObservableProperty]
         TipoDeContaEnum tipoLancamento;
 
-        public string ID { get; set; }
+        public string ID { get; set; } 
+        public Lancamento Lancamento { get; set; }
 
         public LancamentoAppModel()
         {
@@ -35,7 +36,7 @@ namespace Contas.AppCore.Models
             Valor = lancamento.Valor;
             Data = lancamento.Data;
             TipoLancamento = lancamento.TipoLancamento;
-            Bai
+            Lancamento = lancamento;
         }
     }
 }

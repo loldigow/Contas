@@ -4,12 +4,14 @@ namespace Contas.AppCore.Controles;
 
 public partial class AppPopupPage : BasePopup
 {
+    public TaskCompletionSource task;
 	public AppPopupPage(string titulo, string mensagem, TipoPopup tipoDePopup)
 	{
 		InitializeComponent();
         PainelDeSucessoTitulo.Text = titulo;
         PainelDeSucessoMensagem.Text = mensagem;
         BackgroundColor = Color.FromRgba(0, 0, 0, 150);
+        task = new TaskCompletionSource();
 
         switch (tipoDePopup)
 		{
@@ -31,17 +33,20 @@ public partial class AppPopupPage : BasePopup
 	public static async  Task ShowAlerta(string titulo, string descricao)
 	{
 		var popup = new AppPopupPage(titulo, descricao, TipoPopup.Alerta);
-		await MopupService.Instance.PushAsync(popup);  
+		await MopupService.Instance.PushAsync(popup);
+        await popup.task.Task;
     }
-    public static async  Task ShowSucesso(string titulo, string descricao)
+    public static async Task ShowSucesso(string titulo, string descricao)
 	{ 
 		var popup = new AppPopupPage(titulo, descricao, TipoPopup.Sucesso);
-		await MopupService.Instance.PushAsync(popup); 
+		await MopupService.Instance.PushAsync(popup);
+        await popup.task.Task;
     }
     public static async  Task ShowErro(string titulo, string descricao)
 	{
 		var popup = new AppPopupPage(titulo, descricao, TipoPopup.Erro);
-		await MopupService.Instance.PushAsync(popup); 
+		await MopupService.Instance.PushAsync(popup);
+        await popup.task.Task;
     }
 
     protected override void OnAppearing()
@@ -54,6 +59,7 @@ public partial class AppPopupPage : BasePopup
     private async void Botao_Clicked(object sender, EventArgs e)
     {
         await MopupService.Instance.PopAsync();
+        task.SetResult();
     }
 }
 

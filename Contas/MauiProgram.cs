@@ -2,6 +2,7 @@
 using CommunityToolkit.Maui.Core;
 using Microsoft.Extensions.Logging;
 using Mopups.Hosting;
+using System.Globalization;
 namespace Contas
 {
     public static class MauiProgram
@@ -24,7 +25,12 @@ namespace Contas
 
 #if DEBUG
     		builder.Logging.AddDebug();
-#endif 
+#endif
+
+            // Força a cultura do app para Português do Brasil
+            var culture = new CultureInfo("pt-BR");
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
 
             return builder.Build();
         }
