@@ -63,6 +63,10 @@ namespace SQLiteDB.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("MoedaID")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -79,6 +83,29 @@ namespace SQLiteDB.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Lancamento", (string)null);
+                });
+
+            modelBuilder.Entity("SQLiteDB.SQLiteModels.MoedaLiteModel", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Simbolo")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Moeda", (string)null);
                 });
 #pragma warning restore 612, 618
         }

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:BaseView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               x:Class="Contas.AppCore.Views.MenuPage"
+               xmlns:view="clr-namespace:Contas.AppCore.Views" 
+               NavigationPage.HasNavigationBar="False"
+               xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
+               xmlns:model="clr-namespace:Contas.AppCore.Models" 
+               xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
+               x:DataType="viewModel:MenuPageViewModel" 
+               Title="MenuPage">
+
+    <view:BaseView.Resources>
+
+
+        <DataTemplate x:Key="CadastroCard" x:DataType="model:MoedaCardModel">
+            <controles:AppBorder  
+                     WidthRequest="50"  
+                     HeightRequest="50"
+                     BackgroundColor="#1c1c1c" >
+                <controles:AppBorder.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </controles:AppBorder.StrokeShape>
+                <controles:AppBorder.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OnTap}" />
+                </controles:AppBorder.GestureRecognizers>
+
+                <StackLayout VerticalOptions="Center">
+                    <controles:FontAwesome Icon="Plus" FontSize="25" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" />
+                </StackLayout>
+            </controles:AppBorder>
+        </DataTemplate>
+
+
+        <DataTemplate x:Key="MoedaCard" x:DataType="model:MoedaCardModel">
+            <controles:AppBorder  
+                     WidthRequest="50"  
+                     HeightRequest="50"
+                     BackgroundColor="#1c1c1c" >
+                <controles:AppBorder.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </controles:AppBorder.StrokeShape>
+                <controles:AppBorder.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OnTap}" />
+                </controles:AppBorder.GestureRecognizers>
+                <StackLayout VerticalOptions="Center">
+                    <controles:AppLabel FontAttributes="Bold" FontSize="12"  Text="{Binding Nome}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+                    <controles:AppLabel FontAttributes="Bold" FontSize="15"  Text="{Binding SiglaMoeda}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+                </StackLayout>
+            </controles:AppBorder>
+        </DataTemplate>
+
+        <model:MoedaCardTemplateSelector x:Key="CardMoedaSelector" CadastroCard="{StaticResource CadastroCard}"
+                                                                   MoedaCard="{StaticResource MoedaCard}"/>
+
+    </view:BaseView.Resources>
+
+
+    <Grid Padding="15" RowDefinitions="auto, auto, *, auto, auto">
+        <controles:AppLabel Grid.Column="0"
+            Text="Bem vindo Rodrigo Ferreira"
+            VerticalOptions="Center" 
+            HorizontalOptions="Start" />
+
+        <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" Margin="0,5" Padding="15" >
+            <controles:AppBorder.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </controles:AppBorder.StrokeShape>
+
+
+            <StackLayout Spacing="10">
+
+
+                <controles:AppLabel Grid.Column="0"
+                                    FontSize="15" 
+                                    FontAttributes="Bold"
+                                    Text="Moedas cadastradas"
+                                    VerticalOptions="Center" 
+                                    HorizontalOptions="Start" />
+
+
+                <CollectionView ItemsSource="{Binding MoedasCards}" ItemTemplate="{StaticResource CardMoedaSelector}" >
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" 
+                           ItemSpacing="5" />
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+
+
+            </StackLayout>
+        </controles:AppBorder>
+
+
+    </Grid>
+</view:BaseView>

@@ -18,6 +18,7 @@ namespace SQLiteDB.SQLiteModels
         public TipoDeContaEnum TipoLancamento { get; set; }
         [MaxLength(36)]
         public string? CommandoID { get; set; }
+        public string MoedaID { get; set; }
 
         internal static LancamentoLiteModel FromLancamento(Lancamento lancamento)
         {

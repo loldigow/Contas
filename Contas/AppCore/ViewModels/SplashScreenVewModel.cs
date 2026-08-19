@@ -25,10 +25,14 @@ namespace Contas.AppCore.ViewModels
                 Versao = versaoDoBanco;
                 await _bancoRepository.CarregueMigrationAsync();
                 await Task.Delay(2000);
-                var resumoPage = new ResumoPage();
-                App.Current.MainPage = new NavigationPage(resumoPage);
-                var dindable = resumoPage.BindingContext as ResumoViewModel;
-                await dindable.CarregueContasDoMes();
+
+                var menuPage = new MenuPage();
+                App.Current.MainPage = new NavigationPage(menuPage);
+
+                //var resumoPage = new ResumoPage();
+                //App.Current.MainPage = new NavigationPage(resumoPage);
+                //var dindable = resumoPage.BindingContext as ResumoViewModel;
+                //await dindable.CarregueContasDoMes();
             }
             catch (Exception e)
             {
