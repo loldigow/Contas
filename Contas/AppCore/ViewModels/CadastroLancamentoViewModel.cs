@@ -133,7 +133,8 @@ namespace Contas.AppCore.ViewModels
                     Editavel = false;
 
                 }
-                else
+
+                if(parametro is MoedaAppModel moeda)
                 {
                     PodeParcelar = false;
                     BotaoExcluirVisivel = false;
@@ -146,9 +147,10 @@ namespace Contas.AppCore.ViewModels
                     LancamentoAppModel = new LancamentoAppModel()
                     {
                         Data = DateTime.Now,
-                        Valor = 0
+                        Valor = 0,
+                        MoedaId = moeda.ID
                     };
-                }
+                } 
             });
         }
 
@@ -216,7 +218,8 @@ namespace Contas.AppCore.ViewModels
                             Valor = LancamentoAppModel.Valor,
                             Data = LancamentoAppModel.Data,
                             TipoLancamento = LancamentoAppModel.TipoLancamento,
-                            Baixado = false
+                            Baixado = false,
+                            MoedaID = LancamentoAppModel.MoedaId
                         }
                     };
 
@@ -229,7 +232,8 @@ namespace Contas.AppCore.ViewModels
                             Valor = LancamentoAppModel.Valor,
                             Data = parcela.Data,
                             TipoLancamento = LancamentoAppModel.TipoLancamento,
-                            Baixado = false
+                            Baixado = false,
+                            MoedaID = LancamentoAppModel.MoedaId
                         });
                     }
 
@@ -253,7 +257,8 @@ namespace Contas.AppCore.ViewModels
                         Valor = LancamentoAppModel.Valor,
                         Data = LancamentoAppModel.Data,
                         TipoLancamento = LancamentoAppModel.TipoLancamento,
-                        Baixado = false
+                        Baixado = false, 
+                        MoedaID = LancamentoAppModel.MoedaId
                     };
 
                     if (!string.IsNullOrEmpty(LancamentoAppModel.Lancamento?.CommandoID))
@@ -292,6 +297,12 @@ namespace Contas.AppCore.ViewModels
             if (string.IsNullOrEmpty(LancamentoAppModel.Nome))
             {
                 await AppPopupPage.ShowAlerta("Atenção", "Nome nao pode estar vazio");
+                return false;
+            }
+
+            if (string.IsNullOrEmpty(LancamentoAppModel.Observacao))
+            {
+                await AppPopupPage.ShowAlerta("Atenção", "Observação nao pode estar vazio");
                 return false;
             }
             return true;

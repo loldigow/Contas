@@ -6,6 +6,7 @@ namespace Contas.AppCore.Models
     {
         public string Nome { get; set; }
         public string SiglaMoeda { get; set; }
+        public string Simbolo { get; set; }
         public bool CadastroCard { get; set; }
         public Command OnTap { get; set; }
     }

@@ -5,14 +5,20 @@
                xmlns:view="clr-namespace:Contas.AppCore.Views" 
                xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
                xmlns:model="clr-namespace:Contas.AppCore.Models" 
+               NavigationPage.HasNavigationBar="False"
                xmlns:controles="clr-namespace:Contas.AppCore.Controles"  
                x:DataType="viewModel:CadastroMoedaViewModel"
                Title="CadastroMoeda">
     <Grid RowDefinitions="*,auto">
         
         <StackLayout Grid.Row="0" Spacing="10" Padding="15">
-            <controles:AppEntry LabelTexto="Nome moeda" InputEnabled="True"/>
-            <controles:AppEntry LabelTexto="Sigla" InputEnabled="True"/>
+            <controles:AppLabel FontSize="17" 
+                                FontAttributes="Bold"
+                                Text="Cadastro moedas"  />
+            
+            <controles:AppEntry LabelTexto="Nome moeda" Texto="{Binding MoedaAppModel.Nome}" InputEnabled="True"/>
+            <controles:AppEntry LabelTexto="Sigla"  Texto="{Binding MoedaAppModel.Sigla}" InputEnabled="True"/>
+            <controles:AppEntry LabelTexto="Simbolo"  Texto="{Binding MoedaAppModel.Simbolo}" InputEnabled="True"/>
         </StackLayout>
         
         <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" >

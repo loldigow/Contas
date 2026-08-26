@@ -55,6 +55,8 @@ namespace Contas
             app.Services.AddSingleton<IFechamentoRepository, FechamentoRepository>();
             app.Services.AddSingleton<ILancamentoRepository, LancamentoRepository>();
             app.Services.AddSingleton<IMoedasRepository, MoedasRepository>();
+            app.Services.AddSingleton<IProximosLancamentosRepository, ProximosLancamentosRepository>();
+            app.Services.AddSingleton<IPerfilRepository, PerfilRepository>();
         }
         private static void RegistreServices(MauiAppBuilder? app)
         {

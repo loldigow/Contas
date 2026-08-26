@@ -4,6 +4,6 @@ namespace Core.Interfaces.Services
 {
     public interface IRelatorioMesService
     {
-        Task<RelatorioDoMes> ObtenhaRelatorioDoMes(int mes, int ano);
+        Task<RelatorioDoMes> ObtenhaRelatorioDoMes(string idMoeda, int mes, int ano);
     }
 }

@@ -113,6 +113,18 @@ WHERE {nameof(SqlLiteModel.Id)} = {{0}}";
             return elemento?.FirstOrDefault();
         }
 
+        protected async Task<List<TEntity>> All()
+        {
+            var query = $@"
+SELECT 
+{ObtenhaPropriedadesFromEntity<TEntity>()} 
+FROM {GetTableName()}";
+
+            var formatedString = FormattableStringFactory.Create(query);
+            return await _db.Database.SqlQuery<TEntity>(formatedString).ToListAsync();
+
+        }
+
 
         private static string GetTableName()
         {

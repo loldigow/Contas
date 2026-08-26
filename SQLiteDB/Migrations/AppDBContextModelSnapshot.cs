@@ -32,6 +32,11 @@ namespace SQLiteDB.Migrations
                     b.Property<int>("Mes")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("MoedaId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("ValorEsperado")
                         .HasColumnType("TEXT");
 
@@ -106,6 +111,21 @@ namespace SQLiteDB.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Moeda", (string)null);
+                });
+
+            modelBuilder.Entity("SQLiteDB.SQLiteModels.PerfilLiteModel", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Perfil", (string)null);
                 });
 #pragma warning restore 612, 618
         }

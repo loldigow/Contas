@@ -9,6 +9,6 @@ namespace Core.Interfaces.Repository
 {
     public interface IFechamentoRepository
     {
-        Task<Baixa> ObtenhaFechamentoDoUltimoMes(int mes, int ano);
+        Task<Baixa> ObtenhaFechamentoDoUltimoMes(string moeda, int mes, int ano);
     }
 }

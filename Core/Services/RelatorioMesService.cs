@@ -15,11 +15,11 @@ namespace Core.Services
             _lancamentoRepository = lancamentoRepository;
             _fechamentoRepository = fechamentoRepository;
         }
-        public async Task<RelatorioDoMes> ObtenhaRelatorioDoMes(int mes, int ano)
+        public async Task<RelatorioDoMes> ObtenhaRelatorioDoMes(string moeda, int mes, int ano)
         { 
-                var lancamentosDoMes = await _lancamentoRepository.ObtenhaLancamentosDoMes(mes, ano);
+                var lancamentosDoMes = await _lancamentoRepository.ObtenhaLancamentosDoMes(moeda,mes, ano);
                 var ultimoMes = mes == 1 ? 12 : mes - 1;
-                var fechamentoDoUltimoMes = await _fechamentoRepository.ObtenhaFechamentoDoUltimoMes(ultimoMes, ano);
+                var fechamentoDoUltimoMes = await _fechamentoRepository.ObtenhaFechamentoDoUltimoMes(moeda, ultimoMes, ano);
                 var relatorioDoMes = new RelatorioDoMes()
                 {
                     AcumuladoDoUltimoMes = fechamentoDoUltimoMes?.ValorReal ?? 0,

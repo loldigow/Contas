@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SQLiteDB.SQLiteModels
 {
@@ -12,5 +13,8 @@ namespace SQLiteDB.SQLiteModels
 
         public decimal ValorEsperado { get; set; }
         public decimal ValorReal { get; set; }
+         
+        [MaxLength(36)]
+        public string MoedaId { get; set; }
     }
 }

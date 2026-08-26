@@ -23,6 +23,7 @@ namespace Contas.AppCore.Models
 
         public string ID { get; set; } 
         public Lancamento Lancamento { get; set; }
+        public string MoedaId { get; set; }
 
         public LancamentoAppModel()
         {

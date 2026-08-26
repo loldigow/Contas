@@ -1,6 +1,8 @@
 ﻿using Core.Interfaces.Repository;
 using Core.Model;
+using Core.Models;
 using Microsoft.EntityFrameworkCore;
+using SQLiteDB.Mapper;
 using SQLiteDB.SQLiteModels;
 using System.Runtime.CompilerServices;
 
@@ -8,7 +10,7 @@ namespace SQLiteDB.Repository
 {
     public class LancamentoRepository : BaseRepository<LancamentoLiteModel>, ILancamentoRepository
     {  
-        public async Task<List<Lancamento>> ObtenhaLancamentosDoMes(int mes, int ano)
+        public async Task<List<Lancamento>> ObtenhaLancamentosDoMes(string idMoeda, int mes, int ano)
         {
              var inicio = new DateTime(ano, mes, 1);
             var fim = inicio.AddMonths(1).AddDays(-1);
@@ -17,20 +19,9 @@ SELECT
 {ObtenhaPropriedadesFromEntity<LancamentoLiteModel>()}
 FROM LANCAMENTO 
 WHERE DATALANCAMENTO BETWEEN {{0}} 
-AND {{1}}", inicio, fim);
+AND {{1}} AND MOEDAID = {{2}}", inicio, fim, idMoeda);
             var elements = await _db.Database.SqlQuery<LancamentoLiteModel>(query).ToListAsync();
-            return elements.Select(e => new Lancamento
-            {
-                ID = e.Id,
-                Nome= e.Nome,
-                Data = e.DataLancamento,
-                Valor = e.Valor,
-                Descricao = e.Descricao,
-                TipoLancamento = e.TipoLancamento,
-                Baixado = e.Baixado,
-                ValorBaixa = e.ValorBaixa,
-                CommandoID = e.CommandoID   
-            }).ToList();
+            return elements.Select(e => LancamentoMapper.FromLancamentoLiteModel(e)).ToList();
         }
 
         public async Task<int> SalveAsync(Lancamento lancamento)
@@ -54,7 +45,7 @@ AND {{1}}", inicio, fim);
                 return 0; 
             }
 
-            var newLancamento = LancamentoLiteModel.FromLancamento(lancamento);
+            var newLancamento = LancamentoMapper.FromLancamento(lancamento);
 
             var updateQuery = CreateUpdateQuery(oldLancamento, newLancamento); 
             return await _db.Database.ExecuteSqlAsync(updateQuery);
@@ -62,7 +53,7 @@ AND {{1}}", inicio, fim);
 
         private async Task<int> InsertAsync(Lancamento lancamento)
         {
-            var queryFormadata = CreateInsertQuery(LancamentoLiteModel.FromLancamento(lancamento));
+            var queryFormadata = CreateInsertQuery(LancamentoMapper.FromLancamento(lancamento));
             return await _db.Database.ExecuteSqlAsync(queryFormadata); 
         }
 
@@ -93,5 +84,7 @@ WHERE COMMANDOID = {0}
             var queryFormadata = FormattableStringFactory.Create(query, iDCommandos);
             return await _db.Database.ExecuteSqlAsync(queryFormadata);
         }
+
+      
     }
 }

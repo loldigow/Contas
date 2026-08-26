@@ -18,22 +18,6 @@ namespace SQLiteDB.SQLiteModels
         public TipoDeContaEnum TipoLancamento { get; set; }
         [MaxLength(36)]
         public string? CommandoID { get; set; }
-        public string MoedaID { get; set; }
-
-        internal static LancamentoLiteModel FromLancamento(Lancamento lancamento)
-        {
-            return new LancamentoLiteModel()
-            {
-                Id = lancamento.ID,
-                Nome = lancamento.Nome,
-                Descricao = lancamento.Descricao,
-                Valor = lancamento.Valor,
-                DataLancamento = lancamento.Data.Date,
-                Baixado = lancamento.Baixado,
-                ValorBaixa = lancamento.ValorBaixa,
-                TipoLancamento = lancamento.TipoLancamento,
-                CommandoID = lancamento.CommandoID
-            };
-        }
+        public string MoedaID { get; set; } 
     }
 }

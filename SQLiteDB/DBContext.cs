@@ -19,6 +19,7 @@ namespace SQLiteDB
             base.OnConfiguring(optionsBuilder);
             var folderPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData); 
             var caminhoBanco = Path.Combine(folderPath, "applicacao.db"); 
+            Console.WriteLine(caminhoBanco);
             optionsBuilder.UseSqlite($"Filename={caminhoBanco}"); 
         }
 

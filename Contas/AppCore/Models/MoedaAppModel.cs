@@ -16,5 +16,17 @@ namespace Contas.AppCore.Models
         public string Simbolo { get; set; }
 
         public Moeda Moeda { get; set; }
+
+        internal static MoedaAppModel FromMoeda(Moeda moeda)
+        {
+            return new MoedaAppModel()
+            {
+                Nome = moeda.Name,
+                Sigla = moeda.Sigla,
+                ID = moeda.ID,
+                Simbolo = moeda.Simbolo,
+                Moeda = moeda
+            };
+        }
     }
 }

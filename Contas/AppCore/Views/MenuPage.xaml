@@ -45,7 +45,7 @@
                 </controles:AppBorder.GestureRecognizers>
                 <StackLayout VerticalOptions="Center">
                     <controles:AppLabel FontAttributes="Bold" FontSize="12"  Text="{Binding Nome}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
-                    <controles:AppLabel FontAttributes="Bold" FontSize="15"  Text="{Binding SiglaMoeda}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+                    <controles:AppLabel FontAttributes="Bold" FontSize="15"  Text="{Binding Simbolo}" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
                 </StackLayout>
             </controles:AppBorder>
         </DataTemplate>
@@ -55,23 +55,23 @@
 
     </view:BaseView.Resources>
 
-
-    <Grid Padding="15" RowDefinitions="auto, auto, *, auto, auto">
-        <controles:AppLabel Grid.Column="0"
-            Text="Bem vindo Rodrigo Ferreira"
+    <ScrollView>
+        <Grid Padding="15" RowDefinitions="auto, auto, auto, auto, auto">
+            <controles:AppLabel Grid.Column="0"
+            Text="{Binding PerfilModel.NomeUsuario, StringFormat='Bem vindo {0}!'}"
             VerticalOptions="Center" 
             HorizontalOptions="Start" />
 
-        <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" Margin="0,5" Padding="15" >
-            <controles:AppBorder.StrokeShape>
-                <RoundRectangle CornerRadius="15" />
-            </controles:AppBorder.StrokeShape>
+            <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" Margin="0,5" Padding="15" >
+                <controles:AppBorder.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </controles:AppBorder.StrokeShape>
 
 
-            <StackLayout Spacing="10">
+                <StackLayout Spacing="10">
 
 
-                <controles:AppLabel Grid.Column="0"
+                    <controles:AppLabel Grid.Column="0"
                                     FontSize="15" 
                                     FontAttributes="Bold"
                                     Text="Moedas cadastradas"
@@ -79,17 +79,139 @@
                                     HorizontalOptions="Start" />
 
 
-                <CollectionView ItemsSource="{Binding MoedasCards}" ItemTemplate="{StaticResource CardMoedaSelector}" >
-                    <CollectionView.ItemsLayout>
-                        <LinearItemsLayout Orientation="Horizontal" 
+                    <CollectionView ItemsSource="{Binding MoedasCards}" ItemTemplate="{StaticResource CardMoedaSelector}" MaximumHeightRequest="65">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" 
                            ItemSpacing="5" />
-                    </CollectionView.ItemsLayout>
-                </CollectionView>
+                        </CollectionView.ItemsLayout>
+                    </CollectionView>
 
 
-            </StackLayout>
-        </controles:AppBorder>
+                </StackLayout>
+            </controles:AppBorder>
 
 
-    </Grid>
+            <controles:AppBorder Grid.Row="2" BackgroundColor="#293138" Margin="0,5" Padding="15" >
+                <controles:AppBorder.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </controles:AppBorder.StrokeShape>
+
+
+                <StackLayout Spacing="10">
+
+
+                    <controles:AppLabel Grid.Column="0"
+                            FontSize="15" 
+                            FontAttributes="Bold"
+                            Text="Próximos lançamentos"
+                            VerticalOptions="Center" 
+                            HorizontalOptions="Start" />
+
+
+                    <CollectionView ItemsSource="{Binding ProximosLancamentosCards}" HorizontalScrollBarVisibility="Never" MaximumHeightRequest="100" >
+                        <CollectionView.EmptyView>
+                            <controles:AppLabel  Text="Nenhum lançamentos"/>
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="5" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="model:ProximosLancamentosAppModel" >
+                                <controles:AppBorder WidthRequest="120"  
+                                                 HeightRequest="100"
+                                                 BackgroundColor="#1c1c1c" >
+                                    <controles:AppBorder.StrokeShape>
+                                        <RoundRectangle CornerRadius="15" />
+                                    </controles:AppBorder.StrokeShape>
+                                    <!--<controles:AppBorder.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OnTap}" />
+                                </controles:AppBorder.GestureRecognizers>-->
+
+                                    <StackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                                        <controles:AppLabel TextColor="{Binding CorLancamento}" Text="{Binding DataLancamento, StringFormat='{0:dd/MM/yyyy}'}"/>
+                                        <controles:AppLabel FontSize="20" TextColor="{Binding CorLancamento}">
+                                            <controles:AppLabel.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Valor, StringFormat='{0:F2}'}"/>
+                                                    <Span Text="{Binding Simbolo, StringFormat=' {0}'}"/>
+                                                </FormattedString>
+                                            </controles:AppLabel.FormattedText>
+                                        </controles:AppLabel>
+                                        <controles:AppLabel FontSize="Micro" TextColor="{Binding CorLancamento}" Text="{Binding Nome}"/>
+                                        <!--<controles:FontAwesome Icon="Plus" FontSize="25" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" />-->
+                                    </StackLayout>
+                                </controles:AppBorder>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+
+                </StackLayout>
+            </controles:AppBorder>
+
+            <controles:AppBorder Grid.Row="3" BackgroundColor="#293138" Margin="0,5" Padding="15" >
+                <controles:AppBorder.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </controles:AppBorder.StrokeShape>
+                <StackLayout Spacing="5">
+
+                    <controles:AppBorder  BackgroundColor="#1c1c1c" Padding="15">
+                        <controles:AppBorder.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </controles:AppBorder.StrokeShape>
+                        <controles:AppBorder.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding CadastroMoedaCommand}"/>
+                        </controles:AppBorder.GestureRecognizers>
+                        <HorizontalStackLayout>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
+                            <controles:AppLabel VerticalTextAlignment="Center" Text="Cadastrar Moeda"/>
+                        </HorizontalStackLayout>
+                    </controles:AppBorder>
+
+                    <controles:AppBorder  BackgroundColor="#1c1c1c" Padding="15">
+                        <controles:AppBorder.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </controles:AppBorder.StrokeShape>
+                        <controles:AppBorder.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ConfiguracoesCommand}"/>
+                        </controles:AppBorder.GestureRecognizers>
+                        <HorizontalStackLayout>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
+                            <controles:AppLabel VerticalTextAlignment="Center" Text="Configurações"/>
+                        </HorizontalStackLayout>
+                    </controles:AppBorder>
+
+                    <controles:AppBorder  BackgroundColor="#1c1c1c" Padding="15">
+                        <controles:AppBorder.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </controles:AppBorder.StrokeShape>
+                        <controles:AppBorder.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding PerfilCommand}"/>
+                        </controles:AppBorder.GestureRecognizers>
+                        <HorizontalStackLayout>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
+                            <controles:AppLabel VerticalTextAlignment="Center" Text="Perfil"/>
+                        </HorizontalStackLayout>
+                    </controles:AppBorder>
+
+
+                    <controles:AppBorder  BackgroundColor="#1c1c1c" Padding="15">
+                        <controles:AppBorder.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </controles:AppBorder.StrokeShape>
+                        <controles:AppBorder.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding VersaoCommand}"/>
+                        </controles:AppBorder.GestureRecognizers>
+                        <HorizontalStackLayout>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
+                            <controles:AppLabel VerticalTextAlignment="Center" Text="Versão"/>
+                        </HorizontalStackLayout>
+                    </controles:AppBorder>
+
+
+
+                </StackLayout>
+            </controles:AppBorder>
+        </Grid>
+    </ScrollView>
 </view:BaseView>

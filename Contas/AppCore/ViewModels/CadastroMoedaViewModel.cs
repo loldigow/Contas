@@ -23,6 +23,7 @@ namespace Contas.AppCore.ViewModels
         public CadastroMoedaViewModel()
         {
             SalvarIsVisible = true;
+            MoedaAppModel = new MoedaAppModel();
         }
 
         [RelayCommand]

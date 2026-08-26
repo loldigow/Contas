@@ -5,7 +5,7 @@ namespace Contas.AppCore.Views;
 
 public partial class CadastroLancamentoPage : BaseView
 { 
-	public CadastroLancamentoPage(Lancamento lancamento= null) : base(lancamento)
+	public CadastroLancamentoPage(object parametro= null) : base(parametro)
 	{
 		InitializeComponent();
 		BindingContext = new CadastroLancamentoViewModel();

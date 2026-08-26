@@ -12,12 +12,12 @@ namespace SQLiteDB.Repository
     public class FechamentoRepository : BaseRepository<BaixaLiteModel>, IFechamentoRepository
     { 
 
-        public async Task<Baixa> ObtenhaFechamentoDoUltimoMes(int mes, int ano)
+        public async Task<Baixa> ObtenhaFechamentoDoUltimoMes(string idMoeda, int mes, int ano)
         {
             var query = FormattableStringFactory.Create(@"
 SELECT 
 *
-FROM BAIXA WHERE DIA = {0} AND MES = {1}", mes, ano);
+FROM BAIXA WHERE DIA = {0} AND MES = {1} AND MOEDAID = {2}", mes, ano, idMoeda);
 
             var baixa = await _db.Database.SqlQuery<BaixaLiteModel>(query).FirstOrDefaultAsync();
             if(baixa != null)

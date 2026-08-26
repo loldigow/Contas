@@ -40,6 +40,8 @@ namespace Contas.AppCore.ViewModels
         [ObservableProperty]
         decimal finalDoMes;
 
+        public MoedaAppModel Moeda { get; set; }
+
         [RelayCommand]
         async Task TroqueData(string direcao)
         {
@@ -53,6 +55,12 @@ namespace Contas.AppCore.ViewModels
         }
 
         [RelayCommand]
+        async Task Volte()
+        {
+            await Page.Navigation.PopAsync();
+        }
+
+        [RelayCommand]
         async Task AbraConta(object itemSelecionado)
         {
             CadastroLancamentoPage page;
@@ -62,7 +70,7 @@ namespace Contas.AppCore.ViewModels
             }
             else
             {
-                page = new CadastroLancamentoPage();
+                page = new CadastroLancamentoPage(Moeda);
             }
             page.PageClosed += async (sender, e) =>
             {
@@ -80,7 +88,7 @@ namespace Contas.AppCore.ViewModels
             try
             {
                 Cards.Clear();
-                var relatorio = await _relatorioMesService.ObtenhaRelatorioDoMes(Data.Month, Data.Year);
+                var relatorio = await _relatorioMesService.ObtenhaRelatorioDoMes(Moeda.ID, Data.Month, Data.Year);
                 var acumulado = relatorio.AcumuladoDoUltimoMes;
                 var totalEntradas = (decimal)0;
                 var totalSaidas = (decimal)0;
