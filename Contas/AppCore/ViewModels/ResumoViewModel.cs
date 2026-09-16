@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Contas.AppCore.Attributes;
 using Contas.AppCore.Controles;
 using Contas.AppCore.Models;
+using Contas.AppCore.Parametros;
 using Contas.AppCore.Views;
 using Core.Interfaces.Services;
 using Core.Services;
@@ -70,7 +71,11 @@ namespace Contas.AppCore.ViewModels
             }
             else
             {
-                page = new CadastroLancamentoPage(Moeda);
+                page = new CadastroLancamentoPage(new CadastroLancamentoParametro()
+                {
+                    Moeda = Moeda,
+                    DataRecomendada = Data
+                });
             }
             page.PageClosed += async (sender, e) =>
             {

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:BaseView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Contas.AppCore.Views.MoedasPage"
+             xmlns:view="clr-namespace:Contas.AppCore.Views" 
+             NavigationPage.HasNavigationBar="False"
+             xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
+             xmlns:model="clr-namespace:Contas.AppCore.Models" 
+             x:Name="TelaMoedasCadastros"
+             xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
+             x:DataType="viewModel:MoedasViewModel" >
+    <Grid RowDefinitions="*,auto">
+        <StackLayout Grid.Row="0" Padding="15" Spacing="10">
+            <controles:AppLabel FontSize="17" 
+                    FontAttributes="Bold"
+                    Text="Moedas cadastradas"  />
+            <CollectionView ItemsSource="{Binding Moedas}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:GestaoMoedaCardModel">
+                        <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" >
+                            <controles:AppBorder.StrokeShape>
+                                <RoundRectangle CornerRadius="5" />
+                            </controles:AppBorder.StrokeShape>
+                            <Grid ColumnDefinitions="*,*,auto" Margin="5">
+
+                                <controles:AppLabel Grid.Column="0" TextColor="White" Text="{Binding Name}" Padding="10"/>
+                                <StackLayout Grid.Column="1" Spacing="0">
+
+
+                                    <controles:AppLabel  TextColor="White" >
+                                        <controles:AppLabel.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Lançamentos: "/>
+                                                <Span Text="{Binding QuantidadeLancamentos}"/>
+                                            </FormattedString>
+                                        </controles:AppLabel.FormattedText>
+                                    </controles:AppLabel>
+
+                                    <controles:AppLabel   TextColor="White"  >
+                                        <controles:AppLabel.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Total: "/>
+                                                <Span Text="{Binding Total}"/>
+                                            </FormattedString>
+                                        </controles:AppLabel.FormattedText>
+                                    </controles:AppLabel>
+
+ 
+
+                                </StackLayout>
+                                <controles:FontAwesome Grid.Column="2" Icon="Trash" TextColor="Red" VerticalTextAlignment="Center" Padding="10">
+                                    <controles:FontAwesome.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:Reference TelaMoedasCadastros}, Path=BindingContext.ApagueMoedaCommand}" CommandParameter="{Binding .}"/>
+                                    </controles:FontAwesome.GestureRecognizers>
+                                </controles:FontAwesome>
+                            </Grid>
+                        </controles:AppBorder>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </StackLayout>
+        <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" >
+            <controles:AppBorder.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,0,0" />
+            </controles:AppBorder.StrokeShape>
+            <StackLayout Spacing="5" Padding="10">
+                <controles:AppButtom Text="Criar Moeda" Command="{Binding AbraCadastroMoedaCommand}"/>
+                <controles:AppButtom Text="Voltar" Command="{Binding VoltarCommand}"/>
+            </StackLayout>
+        </controles:AppBorder>
+    </Grid>
+</view:BaseView>

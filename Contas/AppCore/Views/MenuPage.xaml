@@ -163,8 +163,8 @@
                             <TapGestureRecognizer Command="{Binding CadastroMoedaCommand}"/>
                         </controles:AppBorder.GestureRecognizers>
                         <HorizontalStackLayout>
-                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
-                            <controles:AppLabel VerticalTextAlignment="Center" Text="Cadastrar Moeda"/>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Eraser"/>
+                            <controles:AppLabel VerticalTextAlignment="Center" Text="Gerenciar moedas"/>
                         </HorizontalStackLayout>
                     </controles:AppBorder>
 
@@ -176,7 +176,7 @@
                             <TapGestureRecognizer Command="{Binding ConfiguracoesCommand}"/>
                         </controles:AppBorder.GestureRecognizers>
                         <HorizontalStackLayout>
-                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Gear"/>
                             <controles:AppLabel VerticalTextAlignment="Center" Text="Configurações"/>
                         </HorizontalStackLayout>
                     </controles:AppBorder>
@@ -189,7 +189,7 @@
                             <TapGestureRecognizer Command="{Binding PerfilCommand}"/>
                         </controles:AppBorder.GestureRecognizers>
                         <HorizontalStackLayout>
-                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="User"/>
                             <controles:AppLabel VerticalTextAlignment="Center" Text="Perfil"/>
                         </HorizontalStackLayout>
                     </controles:AppBorder>
@@ -203,7 +203,7 @@
                             <TapGestureRecognizer Command="{Binding VersaoCommand}"/>
                         </controles:AppBorder.GestureRecognizers>
                         <HorizontalStackLayout>
-                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Plus"/>
+                            <controles:FontAwesome VerticalTextAlignment="Center" Margin="0,0,10,0" Icon="Question"/>
                             <controles:AppLabel VerticalTextAlignment="Center" Text="Versão"/>
                         </HorizontalStackLayout>
                     </controles:AppBorder>

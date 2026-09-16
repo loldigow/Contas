@@ -6,10 +6,7 @@ using Contas.AppCore.Models;
 using Contas.AppCore.Views;
 using Core.Interfaces.Repository;
 using Core.Models;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Text;
 
 namespace Contas.AppCore.ViewModels
 {
@@ -112,7 +109,7 @@ namespace Contas.AppCore.ViewModels
         [RelayCommand]
         async Task CadastroMoeda()
         {
-            var page = new CadastroMoeda();
+            var page = new MoedasPage();
             page.PageClosed += async (sender, e) =>
             {
                 await CarregueMoedas();
@@ -148,8 +145,8 @@ namespace Contas.AppCore.ViewModels
 
         [RelayCommand]
         async Task Versao()
-        {
-
+        {  
+            await Page.Navigation.PushAsync(new VersaoPage());
         }
     }
 }

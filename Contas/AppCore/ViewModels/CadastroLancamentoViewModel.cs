@@ -4,6 +4,7 @@ using Contas.AppCore.AppEnum;
 using Contas.AppCore.Attributes;
 using Contas.AppCore.Controles;
 using Contas.AppCore.Models;
+using Contas.AppCore.Parametros;
 using Core.Enumeradores;
 using Core.Interfaces.Services;
 using Core.Model;
@@ -104,7 +105,7 @@ namespace Contas.AppCore.ViewModels
                 Parcelas++;
                 ParcelaAppModels.Add(new ParcelaAppModel()
                 {
-                    Data = DateTime.Now.AddMonths(Parcelas - 1),
+                    Data = LancamentoAppModel.Data.AddMonths(Parcelas - 1),
                     Parcela = Parcelas
                 });
             }
@@ -134,7 +135,7 @@ namespace Contas.AppCore.ViewModels
 
                 }
 
-                if(parametro is MoedaAppModel moeda)
+                if(parametro is CadastroLancamentoParametro cadastroLancamentoParametro)
                 {
                     PodeParcelar = false;
                     BotaoExcluirVisivel = false;
@@ -144,11 +145,12 @@ namespace Contas.AppCore.ViewModels
                     Editavel = true;
                     PodeMudarTipoDeLancamento = true;
                     Baixado = false;
+
                     LancamentoAppModel = new LancamentoAppModel()
                     {
-                        Data = DateTime.Now,
+                        Data = cadastroLancamentoParametro.DataRecomendada,
                         Valor = 0,
-                        MoedaId = moeda.ID
+                        MoedaId = cadastroLancamentoParametro.Moeda.ID
                     };
                 } 
             });

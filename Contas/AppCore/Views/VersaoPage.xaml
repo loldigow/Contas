@@ -6,13 +6,24 @@
              xmlns:view="clr-namespace:Contas.AppCore.Views" 
              NavigationPage.HasNavigationBar="False"
              xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
-             x:DataType="viewModel:CadastroPerfilViewModel" 
+             x:DataType="viewModel:VersaoViewModel" 
              xmlns:model="clr-namespace:Contas.AppCore.Models"
              Title="VersaoPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid RowDefinitions="*,auto">
+        <StackLayout Grid.Row="0" Spacing="10" Padding="15" VerticalOptions="Center">
+            <Image Source="splash.png" HorizontalOptions="Center" WidthRequest="150" HeightRequest="150"/>
+            <controles:AppLabel FontSize="17"  FontAttributes="Bold" Text="Versão App:"  HorizontalOptions="Center" />
+            <controles:AppLabel FontSize="17"  FontAttributes="Bold" Text="{Binding VersaoAPP}"  HorizontalOptions="Center" /> 
+            <controles:AppLabel FontSize="17"  FontAttributes="Bold" Text="Versão Banco:"  HorizontalOptions="Center" />
+            <controles:AppLabel FontSize="17"  FontAttributes="Bold" Text="{Binding VersaoBanco}"  HorizontalOptions="Center" /> 
+        </StackLayout> 
+        <controles:AppBorder Grid.Row="1" BackgroundColor="#293138" >
+            <controles:AppBorder.StrokeShape>
+                <RoundRectangle CornerRadius="15,15,0,0" />
+            </controles:AppBorder.StrokeShape>
+            <StackLayout Spacing="5" Padding="10"> 
+                <controles:AppButtom Text="Voltar" Command="{Binding VoltarCommand}"/>
+            </StackLayout>
+        </controles:AppBorder>
+    </Grid>
 </view:BaseView>
