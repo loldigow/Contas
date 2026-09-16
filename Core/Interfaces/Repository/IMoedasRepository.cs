@@ -1,4 +1,5 @@
-﻿using Core.Models;
+﻿using Core.DTO;
+using Core.Models;
 
 namespace Core.Interfaces.Repository
 {
@@ -6,5 +7,8 @@ namespace Core.Interfaces.Repository
     {
         public Task<List<Moeda>> GetMoedas();
         public Task<int> Salve(Moeda moeda);
+        public Task<List<MoedaInfoDTO>> GetMoedasInfo();
+        public Task<bool> ApagueMoeda(string iDMoeda);
+
     }
 }
