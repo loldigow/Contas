@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Contas.AppCore.Attributes;
 using Contas.AppCore.Controles;
 using Contas.AppCore.Models;
+using Contas.AppCore.Parametros;
 using Contas.AppCore.Views;
 using Core.Interfaces.Repository;
 using Core.Models;
@@ -27,6 +28,9 @@ namespace Contas.AppCore.ViewModels
         [Dependent]
         public IPerfilRepository _perfilRepository { get; set; }
 
+        [Dependent]
+        public ILancamentoRepository _lancamentoRepository { get; set; }
+
 
         public override async Task OnAppearingAsync(object parametro)
         {
@@ -44,15 +48,21 @@ namespace Contas.AppCore.ViewModels
                 var lancamentos = await _proximosLancamentosRepository.ObtenhaProximosLancamentos();
                 foreach (var lancamento in lancamentos.OrderBy(x => x.DataLancamento))
                 {
-                    ProximosLancamentosCards.Add(new ProximosLancamentosAppModel()
+                    var proximoLancamento = new ProximosLancamentosAppModel()
                     {
                         DataLancamento = lancamento.DataLancamento,
-                        Valor = lancamento.Valor ,
-                        Simbolo = lancamento.Simbolo ,
+                        Valor = lancamento.Valor,
+                        Simbolo = lancamento.Simbolo,
                         Nome = lancamento.Nome,
                         IdLancamento = lancamento.Id,
-                        CorLancamento = Color.FromRgba(lancamento.TipoDeConta == Core.Enumeradores.TipoDeContaEnum.Entrada ? "#10b64a" : "#e33c2f"),
+                        CorLancamento = Color.FromRgba(AppUtils.DecidaAMelhorCor(lancamento.TipoDeConta, lancamento.Baixado)),
+
+                    };
+                    proximoLancamento.AbraLancamento = new Command(async () =>
+                    {
+                        await AbraLancamento(proximoLancamento);
                     });
+                    ProximosLancamentosCards.Add(proximoLancamento);
                 }
             }
             catch (Exception e)
@@ -147,6 +157,13 @@ namespace Contas.AppCore.ViewModels
         async Task Versao()
         {  
             await Page.Navigation.PushAsync(new VersaoPage());
+        }
+
+        async Task AbraLancamento(ProximosLancamentosAppModel card)
+        { 
+            var lancamento = await _lancamentoRepository.GetLancamento(card.IdLancamento);
+            var page = new CadastroLancamentoPage(lancamento); 
+            await Page.Navigation.PushAsync(page);
         }
     }
 }

@@ -6,6 +6,7 @@ using Contas.AppCore.Controles;
 using Contas.AppCore.Models;
 using Contas.AppCore.Parametros;
 using Core.Enumeradores;
+using Core.Interfaces.Repository;
 using Core.Interfaces.Services;
 using Core.Model;
 using System.Collections.ObjectModel;
@@ -48,7 +49,7 @@ namespace Contas.AppCore.ViewModels
         int parcelas;
 
         [ObservableProperty]
-        decimal totalParcelas;
+        decimal totalParcelas; 
 
         [ObservableProperty]
         string moedaSimbolo;
@@ -59,6 +60,9 @@ namespace Contas.AppCore.ViewModels
 
         [Dependent]
         ICadastroLancamentoService _cadastroLancamentoService { get; set; }
+
+        [Dependent]
+        IMoedasRepository moedasRepository { get; set; }
 
 
         public CadastroLancamentoViewModel()
@@ -143,6 +147,9 @@ namespace Contas.AppCore.ViewModels
                     BotaoBaixarVisivel = lancamento.TipoLancamento == TipoDeContaEnum.Saida && !lancamento.Baixado;
                     Editavel = false;
 
+                    var moeda = await moedasRepository.GetMoedaAsync(lancamento?.MoedaID);
+                    MoedaSimbolo = moeda.Simbolo;
+
                 }
 
                 if (parametro is CadastroLancamentoParametro cadastroLancamentoParametro)
@@ -193,10 +200,12 @@ namespace Contas.AppCore.ViewModels
                         Baixado = true,
                         ValorBaixa = valorBaixa.Value
                     };
+                    
                     await _cadastroLancamentoService.BaixeLancamento(lancamento);
                     Baixado = true;
 
                     await AppPopupPage.ShowSucesso("Sucesso", "Baixa realizada");
+                    LancamentoAppModel.ValorBaixa = valorBaixa.Value;
 
                     BotaoBaixarVisivel = false;
                     BotaoEditarVisivel = false;

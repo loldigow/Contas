@@ -23,6 +23,7 @@
             </controles:AppBorder.StrokeShape>
             <StackLayout Spacing="5" Padding="10"> 
                 <controles:AppButtom Text="Voltar" Command="{Binding VoltarCommand}"/>
+                <controles:AppButtom Text="Exportar Banco" Command="{Binding ExportarBancoDeDadosCommand}"/>
             </StackLayout>
         </controles:AppBorder>
     </Grid>

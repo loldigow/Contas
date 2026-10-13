@@ -2,7 +2,8 @@
 using Core.Interfaces.Repository; 
 using Core.Models;
 using Microsoft.EntityFrameworkCore;
-using SQLiteDB.SQLiteModels; 
+using SQLiteDB.SQLiteModels;
+using System.Runtime.CompilerServices;
 
 namespace SQLiteDB.Repository
 {
@@ -55,6 +56,18 @@ namespace SQLiteDB.Repository
         public Task<bool> ApagueMoeda(string iDMoeda)
         {
             throw new NotImplementedException();
+        }
+
+        public async Task<Moeda> GetMoedaAsync(string idMoeda)
+        {
+            var query = $@"
+SELECT 
+{ObtenhaPropriedadesFromEntity<MoedaLiteModel>()} 
+FROM MOEDA WHERE ID = {{0}}";
+
+            var formatedString = FormattableStringFactory.Create(query, idMoeda); 
+            var moeda = await _db.Database.SqlQuery<MoedaLiteModel>(formatedString).FirstOrDefaultAsync();
+            return MoedaLiteModel.FromMoedaLiteModel(moeda);
         }
     }
 }

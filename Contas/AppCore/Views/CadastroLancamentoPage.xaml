@@ -40,7 +40,7 @@
                                             VerticalOptions="Start" />
                     </Grid>
 
-                    <controles:NumericInput TextColor="White" Grid.Column="2" InputEnabled="{Binding Editavel}"  Texto="{Binding LancamentoAppModel.Valor }" LabelTexto="Valor"  />
+                    <controles:NumericInput TextColor="White" Grid.Column="2" InputEnabled="{Binding Editavel}"  Texto="{Binding LancamentoAppModel.Valor }" LabelTexto="{Binding MoedaSimbolo, StringFormat='Valor ({0})'}"  />
                 </Grid>
                 <controles:AppEntry TextColor="White" LabelTexto="Observação" Texto="{Binding LancamentoAppModel.Observacao}" InputEnabled="{Binding Editavel}"    HeightRequest="100"/>
 
@@ -103,7 +103,7 @@
                                     <FormattedString>
                                         <FormattedString.Spans>
                                             <Span Text="Total de parcelas: " />
-                                            <Span Text="{Binding TotalParcelas, StringFormat='{0:F2} '}" TextColor="#279646" />
+                                            <Span Text="{Binding TotalParcelas, StringFormat=' {0:F2} '}" TextColor="#279646" />
                                             <Span Text="{Binding MoedaSimbolo}" />
                                         </FormattedString.Spans>
                                     </FormattedString>
@@ -129,7 +129,7 @@
                         Padding="5,0"
                         TextColor="#279646"
                         HorizontalOptions="Start"
-                        Text="{Binding LancamentoAppModel.Lancamento.ValorBaixa, StringFormat='Baixado por {0:F2}'}"
+                        Text="{Binding LancamentoAppModel.ValorBaixa, StringFormat='Baixado por {0:F2}'}"
                         IsVisible="{Binding Baixado}"
                         VerticalOptions="Start" />
 

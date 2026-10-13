@@ -8,6 +8,7 @@
                xmlns:model="clr-namespace:Contas.AppCore.Models" 
                xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
                x:DataType="viewModel:MenuPageViewModel" 
+               x:Name="MenuPageView"
                Title="MenuPage">
 
     <view:BaseView.Resources>
@@ -123,9 +124,10 @@
                                     <controles:AppBorder.StrokeShape>
                                         <RoundRectangle CornerRadius="15" />
                                     </controles:AppBorder.StrokeShape>
-                                    <!--<controles:AppBorder.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding OnTap}" />
-                                </controles:AppBorder.GestureRecognizers>-->
+                                    <controles:AppBorder.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding AbraLancamento}"/>
+                                    </controles:AppBorder.GestureRecognizers>
+
 
                                     <StackLayout HorizontalOptions="Center" VerticalOptions="Center">
                                         <controles:AppLabel TextColor="{Binding CorLancamento}" Text="{Binding DataLancamento, StringFormat='{0:dd/MM/yyyy}'}"/>
@@ -137,7 +139,7 @@
                                                 </FormattedString>
                                             </controles:AppLabel.FormattedText>
                                         </controles:AppLabel>
-                                        <controles:AppLabel FontSize="Micro" TextColor="{Binding CorLancamento}" Text="{Binding Nome}"/>
+                                        <controles:AppLabel FontSize="Small" TextColor="{Binding CorLancamento}" Text="{Binding Nome}"/>
                                         <!--<controles:FontAwesome Icon="Plus" FontSize="25" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" />-->
                                     </StackLayout>
                                 </controles:AppBorder>

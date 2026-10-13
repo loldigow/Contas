@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using SQLiteDB.Mapper;
 using SQLiteDB.SQLiteModels;
 using System.Runtime.CompilerServices;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SQLiteDB.Repository
 {
@@ -85,6 +86,15 @@ WHERE COMMANDOID = {0}
             return await _db.Database.ExecuteSqlAsync(queryFormadata);
         }
 
-      
+        public async Task<Lancamento> GetLancamento(string idLancamento)
+        { 
+            var query = FormattableStringFactory.Create(@$"
+SELECT 
+{ObtenhaPropriedadesFromEntity<LancamentoLiteModel>()}
+FROM LANCAMENTO 
+WHERE ID = {{0}}", idLancamento);
+            var element = await _db.Database.SqlQuery<LancamentoLiteModel>(query).FirstOrDefaultAsync();
+            return element != null ? LancamentoMapper.FromLancamentoLiteModel(element) : null;
+        }
     }
 }

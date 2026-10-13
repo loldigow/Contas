@@ -1,4 +1,5 @@
 ﻿using Core.Model;
+using System.Windows.Input;
 
 namespace Contas.AppCore.Models
 {
@@ -11,5 +12,7 @@ namespace Contas.AppCore.Models
         public string   Simbolo { get; set;  }
         public string   Nome { get; set;  }
         public Color CorLancamento { get; set; }
+
+        public ICommand AbraLancamento { get; set; }
     }
 }

@@ -14,13 +14,12 @@ namespace SQLiteDB
         {
         }
 
+        internal string CaminhoBanco = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "applicacao.db");
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            base.OnConfiguring(optionsBuilder);
-            var folderPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData); 
-            var caminhoBanco = Path.Combine(folderPath, "applicacao.db"); 
-            Console.WriteLine(caminhoBanco);
-            optionsBuilder.UseSqlite($"Filename={caminhoBanco}"); 
+            base.OnConfiguring(optionsBuilder);  
+            optionsBuilder.UseSqlite($"Filename={CaminhoBanco}"); 
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

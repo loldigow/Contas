@@ -24,6 +24,7 @@ namespace Core.Services
                 {
                     AcumuladoDoUltimoMes = fechamentoDoUltimoMes?.ValorReal ?? 0,
                     Lancamentos = lancamentosDoMes,
+                    BaixaDoMes = fechamentoDoUltimoMes
                 };
                 return relatorioDoMes; 
         }

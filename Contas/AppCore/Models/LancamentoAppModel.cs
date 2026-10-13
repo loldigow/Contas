@@ -22,6 +22,9 @@ namespace Contas.AppCore.Models
         [ObservableProperty]
         TipoDeContaEnum tipoLancamento;
 
+        [ObservableProperty]
+        decimal valorBaixa;
+
         public string ID { get; set; } 
         public Lancamento Lancamento { get; set; }
         public string MoedaId { get; set; }
@@ -39,6 +42,7 @@ namespace Contas.AppCore.Models
             Data = lancamento.Data;
             TipoLancamento = lancamento.TipoLancamento;
             Lancamento = lancamento;
+            ValorBaixa = lancamento.ValorBaixa;
         }
 
         public Command OnDateChanged { get; set; }
