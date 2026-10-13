@@ -16,6 +16,14 @@ namespace SQLiteDB.Repository
             await dbContext.Database.MigrateAsync();
         }
 
+        public string ExportarBancoDeDados()
+        {
+            string caminhoBanco = dbContext.CaminhoBanco;
+            string caminhoBackup =Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), $"backup_{DateTime.Now:yyyyMMdd_HHmmss}.db"); 
+            File.Copy(caminhoBanco, caminhoBackup, overwrite: false);
+            return caminhoBackup;
+        }
+
         public string ObtenhaVersao()
         {
             try

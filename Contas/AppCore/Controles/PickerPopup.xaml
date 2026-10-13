@@ -59,7 +59,8 @@
                     </CollectionView>
                 </StackLayout>
                 <StackLayout Grid.Row="2">
-                    <Button Clicked="Botao_Tapped" Text="Voltar" />
+                    <controles:AppButtom Text="Voltar"
+                                         Clicked="Botao_Tapped"  /> 
                 </StackLayout>
             </Grid>
         </Border>

@@ -6,5 +6,7 @@ namespace Core.Interfaces.Repository
     {
         string ObtenhaVersao();
         Task CarregueMigrationAsync();
+
+        string ExportarBancoDeDados();
     }
 }

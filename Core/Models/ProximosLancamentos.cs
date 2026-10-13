@@ -15,5 +15,6 @@ namespace Core.Models
         public string Nome { get; set; }
         public decimal Valor { get; set; }
         public string Simbolo { get; set; }
+        public bool Baixado { get; set; }
     }
 }

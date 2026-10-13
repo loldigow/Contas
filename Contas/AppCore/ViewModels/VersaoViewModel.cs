@@ -28,5 +28,16 @@ namespace Contas.AppCore.ViewModels
         {
             await Page.Navigation.PopAsync();
         }
+
+        [RelayCommand]
+        async void ExportarBancoDeDados()
+        {
+            var caminho = _bancoRepository.ExportarBancoDeDados();
+            await Share.RequestAsync(new ShareFileRequest
+            {
+                Title = "Backup do banco de dados local",
+                File = new ShareFile(caminho)
+            });
+        }
     }
 }

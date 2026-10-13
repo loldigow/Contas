@@ -17,10 +17,11 @@ L.DATALANCAMENTO ,
 L.NOME ,
 L.VALOR,
 M.SIMBOLO,
-L.TIPOLANCAMENTO as {(nameof(ProximosLancamentos.TipoDeConta))}
+L.BAIXADO,
+L.TIPOLANCAMENTO as {nameof(ProximosLancamentos.TipoDeConta)}
 FROM LANCAMENTO L
 INNER JOIN MOEDA M ON L.MOEDAID = M.ID  
-WHERE L.DATALANCAMENTO > {{0}}
+WHERE L.DATALANCAMENTO >= {{0}}
 ORDER BY DATALANCAMENTO
 LIMIT 15";
             var formatedString = FormattableStringFactory.Create(query, DateTime.Now.Date);

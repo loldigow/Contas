@@ -10,5 +10,6 @@ namespace Core.Interfaces.Repository
         Task<int> BaixeLancamento(Lancamento lancamento);
         Task<int> ExcluaLancamento(string idLancamento);
         Task<int> ExcluaSerieDeLancamentos(string iDCommandos);
+        Task<Lancamento> GetLancamento(string idLancamento);
     }
 }

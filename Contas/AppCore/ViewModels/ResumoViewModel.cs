@@ -43,6 +43,17 @@ namespace Contas.AppCore.ViewModels
 
         public MoedaAppModel Moeda { get; set; }
 
+        [ObservableProperty]
+        bool podeAdicionarContas;
+
+        [ObservableProperty]
+        bool mesDisponivelParaBaixar;
+        [RelayCommand]
+        async Task FecharMes()
+        {
+
+        }
+
         [RelayCommand]
         async Task TroqueData(string direcao)
         {
@@ -93,13 +104,17 @@ namespace Contas.AppCore.ViewModels
             try
             {
                 Cards.Clear();
-                var relatorio = await _relatorioMesService.ObtenhaRelatorioDoMes(Moeda.ID, Data.Month, Data.Year);
+                var relatorio = await _relatorioMesService.ObtenhaRelatorioDoMes(Moeda.ID, Data.Month, Data.Year); 
                 var acumulado = relatorio.AcumuladoDoUltimoMes;
                 var totalEntradas = (decimal)0;
                 var totalSaidas = (decimal)0;
 
+                PodeAdicionarContas = relatorio.BaixaDoMes == null;
+                MesDisponivelParaBaixar = relatorio.BaixaDoMes == null && 
+                                            DateTime.Now.Date > new DateTime(Data.Year, Data.Month, 1).AddMonths(1).AddDays(-1);
+
                 AcumuladoDoUltimoMes = acumulado;
-                foreach (var lancamento in relatorio.Lancamentos.GroupBy(x => x.Data.Day))
+                foreach (var lancamento in relatorio.Lancamentos.GroupBy(x => x.Data.Day).OrderBy(x => x.Key))
                 {
                     var despesas = lancamento.Where(x => x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Saida).Sum(x => x.Valor);
                     var receitas = lancamento.Where(x => x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Entrada).Sum(x => x.Valor);
@@ -110,7 +125,7 @@ namespace Contas.AppCore.ViewModels
                         Nome = x.Nome,
                         Valor = x.Valor,
                         Direcao = x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Entrada ? "+" : "-",
-                        Cor = Color.FromRgba(x.TipoLancamento == Core.Enumeradores.TipoDeContaEnum.Entrada ? "#10b64a" : "#e33c2f"),
+                        Cor = Color.FromRgba(AppUtils.DecidaAMelhorCor(x.TipoLancamento, x.Baixado)),
                         Lancamento = x
                     }).ToList();
 
@@ -133,6 +148,6 @@ namespace Contas.AppCore.ViewModels
             {
                 await AppPopupPage.ShowErro("Erro", ex.Message);
             } 
-        }
+        } 
     }
 }

@@ -22,15 +22,19 @@ namespace SQLiteDB.SQLiteModels
             };
         }
 
-        internal static Moeda FromMoedaLiteModel(MoedaLiteModel moedaSqlLiteModel)
+        internal static Moeda FromMoedaLiteModel(MoedaLiteModel? moedaSqlLiteModel)
         {
-            return new Moeda()
-            {
-                ID = moedaSqlLiteModel.Id,
-                Name = moedaSqlLiteModel.Name,
-                Sigla = moedaSqlLiteModel.Sigla,
-                Simbolo = moedaSqlLiteModel.Simbolo,
-            };
+            if (moedaSqlLiteModel != null)
+            { 
+                return new Moeda()
+                {
+                    ID = moedaSqlLiteModel.Id,
+                    Name = moedaSqlLiteModel.Name,
+                    Sigla = moedaSqlLiteModel.Sigla,
+                    Simbolo = moedaSqlLiteModel.Simbolo,
+                };
+            }
+            return null;
         }
     }
 }

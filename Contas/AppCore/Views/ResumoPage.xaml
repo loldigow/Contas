@@ -116,7 +116,8 @@
             </controles:AppBorder.StrokeShape>
 
             <StackLayout Spacing="5" Padding="10">
-                <Button  Text="Adicionar Conta" BackgroundColor="#171717" Command="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AbraContaCommand}" TextColor="White" />
+                <Button  Text="Fechar mês" BackgroundColor="#171717" IsVisible="{Binding MesDisponivelParaBaixar}" Command="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.FecharMesCommand}" TextColor="White" />
+                <Button  Text="Adicionar Conta" BackgroundColor="#171717" IsVisible="{Binding  PodeAdicionarContas}" Command="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AbraContaCommand}" TextColor="White" />
                 <Button  Text="Voltar" BackgroundColor="#171717" Command="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.VolteCommand }" TextColor="White" />
             </StackLayout>
 
