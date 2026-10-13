@@ -20,9 +20,10 @@ M.SIMBOLO,
 L.TIPOLANCAMENTO as {(nameof(ProximosLancamentos.TipoDeConta))}
 FROM LANCAMENTO L
 INNER JOIN MOEDA M ON L.MOEDAID = M.ID  
-ORDER BY DATALANCAMENTO DESC
+WHERE L.DATALANCAMENTO > {{0}}
+ORDER BY DATALANCAMENTO
 LIMIT 15";
-            var formatedString = FormattableStringFactory.Create(query);
+            var formatedString = FormattableStringFactory.Create(query, DateTime.Now.Date);
             return await _db.Database.SqlQuery<ProximosLancamentos>(formatedString).ToListAsync();
         }
     }

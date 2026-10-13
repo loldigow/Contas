@@ -1,4 +1,5 @@
-﻿using Core.Interfaces.Repository; 
+﻿using Core.DTO;
+using Core.Interfaces.Repository; 
 using Core.Models;
 using Microsoft.EntityFrameworkCore;
 using SQLiteDB.SQLiteModels; 
@@ -44,6 +45,16 @@ namespace SQLiteDB.Repository
         {
             var queryFormadata = CreateInsertQuery(MoedaLiteModel.FromMoeda(moeda));
             return await _db.Database.ExecuteSqlAsync(queryFormadata);
+        }
+
+        public Task<List<MoedaInfoDTO>> GetMoedasInfo()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<bool> ApagueMoeda(string iDMoeda)
+        {
+            throw new NotImplementedException();
         }
     }
 }

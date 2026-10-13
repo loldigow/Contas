@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Core.Enumeradores;
 using Core.Model;
+using System.ComponentModel;
 
 namespace Contas.AppCore.Models
 {
@@ -38,6 +39,17 @@ namespace Contas.AppCore.Models
             Data = lancamento.Data;
             TipoLancamento = lancamento.TipoLancamento;
             Lancamento = lancamento;
+        }
+
+        public Command OnDateChanged { get; set; }
+
+        protected override void OnPropertyChanged(PropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.PropertyName == nameof(Data) && (OnDateChanged?.CanExecute(Data) ?? false))
+            {
+                OnDateChanged.Execute(Data);
+            }
         }
     }
 }
