@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.ComponentModel;
 
 namespace Contas.AppCore.Models
 {
@@ -7,5 +8,8 @@ namespace Contas.AppCore.Models
         public int Parcela { get; set; }
         [ObservableProperty]
         DateTime data;
+
+        [ObservableProperty]
+        decimal valorParcela;
     }
 }

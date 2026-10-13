@@ -74,7 +74,7 @@ namespace Contas.AppCore.ViewModels
                 page = new CadastroLancamentoPage(new CadastroLancamentoParametro()
                 {
                     Moeda = Moeda,
-                    DataRecomendada = Data
+                    DataRecomendada = new DateTime(Data.Year, Data.Month, DateTime.Now.Day)
                 });
             }
             page.PageClosed += async (sender, e) =>

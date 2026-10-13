@@ -18,8 +18,16 @@ namespace SQLiteDB.Repository
 
         public string ObtenhaVersao()
         {
-            var migrations = dbContext.Database.GetAppliedMigrations();
-            return migrations?.LastOrDefault() ?? "Inicial"; 
+            try
+            {
+
+                var migrations = dbContext.Database.GetAppliedMigrations();
+                return migrations?.LastOrDefault() ?? "Inicial";
+            }
+            catch (Exception e)
+            {
+                return "Erro";
+            }
         }
     }
 }

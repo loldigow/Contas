@@ -71,8 +71,9 @@
                                    Margin="1,5,0,0"
                                    BackgroundColor="Transparent"  
                                    HorizontalTextAlignment="Center" 
-                                   Text="{Binding Parcelas}" 
+                                   Text="{Binding Parcelas}"  
                                    Grid.Row="0"
+                                   IsEnabled="False"
                                    FontSize="15"
                                    TextColor="White"
                                    VerticalTextAlignment="Center" />
@@ -88,14 +89,26 @@
                             <StackLayout BindableLayout.ItemsSource="{Binding ParcelaAppModels}"   >
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate x:DataType="model:ParcelaAppModel">
-                                        <Grid ColumnDefinitions="*,auto"  >
-                                            <controles:AppLabel VerticalTextAlignment="Center" Margin="15,0" HorizontalOptions="Fill" Grid.Column="0" Text="{Binding Parcela, StringFormat='{0}ª'}" TextColor="White" />
-                                            <DatePicker Grid.Column="1" Date="{Binding Data}" Margin="15,0"  TextColor="White" />
+                                        <Grid ColumnDefinitions="80,*,auto" Margin="0,5">
+                                            
+                                            <controles:AppLabel VerticalTextAlignment="Center" Margin="15,2" HorizontalOptions="Fill" Grid.Column="0" Text="{Binding Parcela, StringFormat='{0}ª'}" TextColor="White" />
+                                            <controles:NumericInput  TextColor="White" Grid.Column="1" InputEnabled="true"  Texto="{Binding ValorParcela }" LabelTexto="Valor"  />
+                                            <DatePicker Grid.Column="2" Date="{Binding Data}" Margin="15,0"  TextColor="White" />
                                         </Grid>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
                             </StackLayout>
-
+                            <controles:AppLabel Padding="15" FontSize="20" >
+                                <controles:AppLabel.FormattedText>
+                                    <FormattedString>
+                                        <FormattedString.Spans>
+                                            <Span Text="Total de parcelas: " />
+                                            <Span Text="{Binding TotalParcelas, StringFormat='{0:F2} '}" TextColor="#279646" />
+                                            <Span Text="{Binding MoedaSimbolo}" />
+                                        </FormattedString.Spans>
+                                    </FormattedString>
+                                </controles:AppLabel.FormattedText>
+                            </controles:AppLabel>
                         </StackLayout>
                     </Border>
                     <controles:AppLabel  Margin="5,0"

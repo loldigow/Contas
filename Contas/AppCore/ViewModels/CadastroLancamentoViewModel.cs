@@ -47,6 +47,12 @@ namespace Contas.AppCore.ViewModels
         [ObservableProperty]
         int parcelas;
 
+        [ObservableProperty]
+        decimal totalParcelas;
+
+        [ObservableProperty]
+        string moedaSimbolo;
+
         public ObservableCollection<ParcelaAppModel> ParcelaAppModels { get; set; } = new ObservableCollection<ParcelaAppModel>();
 
         public Array TipoLancamentoItems => Enum.GetValues(typeof(TipoDeContaEnum));
@@ -96,7 +102,7 @@ namespace Contas.AppCore.ViewModels
                 }
             }
         }
-
+         
         [RelayCommand]
         void AdicioneParcela(string parametro)
         {
@@ -106,6 +112,7 @@ namespace Contas.AppCore.ViewModels
                 ParcelaAppModels.Add(new ParcelaAppModel()
                 {
                     Data = LancamentoAppModel.Data.AddMonths(Parcelas - 1),
+                    ValorParcela = LancamentoAppModel.Valor,
                     Parcela = Parcelas
                 });
             }
@@ -114,7 +121,10 @@ namespace Contas.AppCore.ViewModels
                 Parcelas--;
                 ParcelaAppModels.RemoveAt(ParcelaAppModels.Count - 1);
             }
+            TotalParcelas = LancamentoAppModel.Valor + ParcelaAppModels.Sum(X => X.ValorParcela);
         }
+
+
 
 
         public override async Task OnAppearingAsync(object parametro)
@@ -135,8 +145,9 @@ namespace Contas.AppCore.ViewModels
 
                 }
 
-                if(parametro is CadastroLancamentoParametro cadastroLancamentoParametro)
+                if (parametro is CadastroLancamentoParametro cadastroLancamentoParametro)
                 {
+                    MoedaSimbolo = cadastroLancamentoParametro.Moeda.Simbolo;
                     PodeParcelar = false;
                     BotaoExcluirVisivel = false;
                     BotaoEditarVisivel = false;
@@ -150,9 +161,20 @@ namespace Contas.AppCore.ViewModels
                     {
                         Data = cadastroLancamentoParametro.DataRecomendada,
                         Valor = 0,
-                        MoedaId = cadastroLancamentoParametro.Moeda.ID
+                        MoedaId = cadastroLancamentoParametro.Moeda.ID,
                     };
-                } 
+                    //Nao colocar dentro do contrutor de LancamentoAppModel;
+                    LancamentoAppModel.OnDateChanged = new Command((parametro) =>
+                    {
+                        if (parametro is DateTime data)
+                        {
+                            foreach (var parcela in ParcelaAppModels)
+                            {
+                                parcela.Data = data.AddMonths(parcela.Parcela - 1);
+                            }
+                        }
+                    });
+                }
             });
         }
 
@@ -231,7 +253,7 @@ namespace Contas.AppCore.ViewModels
                         {
                             Nome = $"{LancamentoAppModel.Nome} ({++contador}/{ParcelaAppModels.Count + 1})",
                             Descricao = LancamentoAppModel.Observacao,
-                            Valor = LancamentoAppModel.Valor,
+                            Valor = parcela.ValorParcela,
                             Data = parcela.Data,
                             TipoLancamento = LancamentoAppModel.TipoLancamento,
                             Baixado = false,
@@ -259,7 +281,7 @@ namespace Contas.AppCore.ViewModels
                         Valor = LancamentoAppModel.Valor,
                         Data = LancamentoAppModel.Data,
                         TipoLancamento = LancamentoAppModel.TipoLancamento,
-                        Baixado = false, 
+                        Baixado = false,
                         MoedaID = LancamentoAppModel.MoedaId
                     };
 

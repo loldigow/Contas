@@ -10,7 +10,11 @@ using System.Xml.Linq;
 namespace SQLiteDB.Repository
 {
     public class FechamentoRepository : BaseRepository<BaixaLiteModel>, IFechamentoRepository
-    { 
+    {
+        public Task ApagueFechamentosDaMoeda(string iDMoeda)
+        {
+            throw new NotImplementedException();
+        }
 
         public async Task<Baixa> ObtenhaFechamentoDoUltimoMes(string idMoeda, int mes, int ano)
         {
