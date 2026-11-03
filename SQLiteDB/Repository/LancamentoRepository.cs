@@ -1,16 +1,18 @@
 ﻿using Core.Interfaces.Repository;
 using Core.Model;
-using Core.Models;
 using Microsoft.EntityFrameworkCore;
 using SQLiteDB.Mapper;
 using SQLiteDB.SQLiteModels;
 using System.Runtime.CompilerServices;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SQLiteDB.Repository
 {
     public class LancamentoRepository : BaseRepository<LancamentoLiteModel>, ILancamentoRepository
-    {  
+    {
+        public LancamentoRepository(IDBTransaction dBTransaction) : base(dBTransaction)
+        {
+        }
+
         public async Task<List<Lancamento>> ObtenhaLancamentosDoMes(string idMoeda, int mes, int ano)
         {
              var inicio = new DateTime(ano, mes, 1);
@@ -21,7 +23,7 @@ SELECT
 FROM LANCAMENTO 
 WHERE DATALANCAMENTO BETWEEN {{0}} 
 AND {{1}} AND MOEDAID = {{2}}", inicio, fim, idMoeda);
-            var elements = await _db.Database.SqlQuery<LancamentoLiteModel>(query).ToListAsync();
+            var elements = await DataBaseTransaction.SqlQuery<LancamentoLiteModel>(query).ToListAsync();
             return elements.Select(e => LancamentoMapper.FromLancamentoLiteModel(e)).ToList();
         }
 
@@ -49,13 +51,13 @@ AND {{1}} AND MOEDAID = {{2}}", inicio, fim, idMoeda);
             var newLancamento = LancamentoMapper.FromLancamento(lancamento);
 
             var updateQuery = CreateUpdateQuery(oldLancamento, newLancamento); 
-            return await _db.Database.ExecuteSqlAsync(updateQuery);
+            return await DataBaseTransaction.ExecuteSqlAsync(updateQuery);
         }
 
         private async Task<int> InsertAsync(Lancamento lancamento)
         {
             var queryFormadata = CreateInsertQuery(LancamentoMapper.FromLancamento(lancamento));
-            return await _db.Database.ExecuteSqlAsync(queryFormadata); 
+            return await DataBaseTransaction.ExecuteSqlAsync(queryFormadata); 
         }
 
         public async Task<int> BaixeLancamento(Lancamento lancamento)
@@ -66,24 +68,34 @@ SET BAIXADO = {0},
 VALORBAIXA = {1}
 WHERE ID = {2}";
             var queryFormadata = FormattableStringFactory.Create(query, lancamento.Baixado, lancamento.ValorBaixa, lancamento.ID);
-            return await _db.Database.ExecuteSqlAsync(queryFormadata);
+            return await DataBaseTransaction.ExecuteSqlAsync(queryFormadata);
         }
 
-        public async Task<int> ExcluaLancamento(string idLancamento)
+        public async Task<int> ExcluaLancamento(string idLancamento, System.Data.IDbTransaction? transaction)
         {
+            if (transaction != null && transaction is System.Data.Common.DbTransaction dbTransaction)
+            {
+                DataBaseTransaction.UseTransaction(dbTransaction);
+            }
+
             var query = @"DELETE FROM LANCAMENTO WHERE ID = {0}";
             var queryFormadata = FormattableStringFactory.Create(query, idLancamento);
-            return await _db.Database.ExecuteSqlAsync(queryFormadata);
+            return await DataBaseTransaction.ExecuteSqlAsync(queryFormadata);
         }
 
-        public async Task<int> ExcluaSerieDeLancamentos(string iDCommandos)
+        public async Task<int> ExcluaSerieDeLancamentos(string iDCommandos, System.Data.IDbTransaction? transaction)
         {
+            if (transaction != null && transaction is System.Data.Common.DbTransaction dbTransaction)
+            {
+                DataBaseTransaction.UseTransaction(dbTransaction);
+            }
+
             var query = @"
 DELETE FROM LANCAMENTO
 WHERE COMMANDOID = {0}
   AND BAIXADO = 0";
             var queryFormadata = FormattableStringFactory.Create(query, iDCommandos);
-            return await _db.Database.ExecuteSqlAsync(queryFormadata);
+            return await DataBaseTransaction.ExecuteSqlAsync(queryFormadata);
         }
 
         public async Task<Lancamento> GetLancamento(string idLancamento)
@@ -93,8 +105,18 @@ SELECT
 {ObtenhaPropriedadesFromEntity<LancamentoLiteModel>()}
 FROM LANCAMENTO 
 WHERE ID = {{0}}", idLancamento);
-            var element = await _db.Database.SqlQuery<LancamentoLiteModel>(query).FirstOrDefaultAsync();
+            var element = await DataBaseTransaction.SqlQuery<LancamentoLiteModel>(query).FirstOrDefaultAsync();
             return element != null ? LancamentoMapper.FromLancamentoLiteModel(element) : null;
+        }
+
+        public Task ExcluaLancamentosDaMoedaAsync(string iDMoeda, System.Data.IDbTransaction? transaction = null)
+        {
+            if (transaction != null && transaction is System.Data.Common.DbTransaction dbTransaction)
+            {
+                DataBaseTransaction.UseTransaction(dbTransaction);
+            }
+
+            throw new NotImplementedException();
         }
     }
 }

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<view:BaseView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Contas.AppCore.Controles.Sample.CollapseSamplePage" 
+             xmlns:viewModel="clr-namespace:Contas.AppCore.Controles.Sample"
+             xmlns:controles="clr-namespace:Contas.AppCore.Controles"
+             xmlns:view="clr-namespace:Contas.AppCore.Views" 
+             x:DataType="viewModel:CollapseSampleViewModel"
+             Title="Exemplo de uso do Collapse">
+
+    <VerticalStackLayout>
+        <controles:AppCollapse>
+            <controles:AppCollapse.Head>
+                <StackLayout>
+                    <Label Text="Clique aqui para expandir"/>
+                </StackLayout>
+            </controles:AppCollapse.Head>
+            <controles:AppCollapse.Body>
+                <StackLayout>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                    <Label Text="Oláaaa aqui eu fico visivel ne"/>
+                </StackLayout>
+            </controles:AppCollapse.Body>
+        </controles:AppCollapse>
+    </VerticalStackLayout>
+
+</view:BaseView>

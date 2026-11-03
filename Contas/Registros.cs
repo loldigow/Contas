@@ -1,11 +1,13 @@
 ﻿using Core.Interfaces.Repository;
 using Core.Interfaces.Services;
 using Core.Services;
-using SQLiteDB.Repository;
+using NewSqlLiteDB;
+using Microsoft.EntityFrameworkCore;
+
+
 #if ANDROID
 using Microsoft.Maui.Handlers;
-using Android.Content.Res;
-using Microsoft.Maui.Platform;
+using Android.Content.Res; 
 #endif
 
 #if IOS
@@ -51,17 +53,36 @@ namespace Contas
 
         private static void RegistreRepositorios(MauiAppBuilder? app)
         {
-            app.Services.AddSingleton<IBancoRepository, BancoRepository>();
-            app.Services.AddSingleton<IFechamentoRepository, FechamentoRepository>();
-            app.Services.AddSingleton<ILancamentoRepository, LancamentoRepository>();
-            app.Services.AddSingleton<IMoedasRepository, MoedasRepository>();
-            app.Services.AddSingleton<IProximosLancamentosRepository, ProximosLancamentosRepository>();
-            app.Services.AddSingleton<IPerfilRepository, PerfilRepository>();
+            var caminhoBanco = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.LocalApplicationData), "applicacao.db");
+
+            var connectionString = $"Data Source={caminhoBanco}";
+
+            app.Services.AddDbContext<SqlLiteDBContext>(options =>
+                options.UseSqlite(connectionString));
+
+            app.Services.AddScoped<IDbContext>(sp =>
+                sp.GetRequiredService<SqlLiteDBContext>());
+
+            //app.Services.AddDbContext<SqlLiteDBContext>(options =>
+            //    options.UseSqlite(
+            //        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "applicacao.db")));
+
+            //app.Services.AddScoped<IDbContext>(sp => sp.GetRequiredService<SqlLiteDBContext>());
+
+            app.Services.AddScoped<IFechamentoRepository, NewSqlLiteDB.Repository.FechamentoRepository>();
+            app.Services.AddScoped<ILancamentoRepository, NewSqlLiteDB.Repository.LancamentoRepository>();
+            app.Services.AddScoped<IMoedasRepository, NewSqlLiteDB.Repository.MoedasRepository>();
+            app.Services.AddScoped<IProximosLancamentosRepository, NewSqlLiteDB.Repository.ProximosLancamentosRepository>();
+            app.Services.AddScoped<IPerfilRepository, NewSqlLiteDB.Repository.PerfilRepository>();
+            //Scoped aqui?
+           // app.Services.AddTransient<IDBTransaction, SqlLiteDbTransaction>(); 
         }
         private static void RegistreServices(MauiAppBuilder? app)
         {
-            app.Services.AddSingleton<ICadastroLancamentoService, CadastroLancamentoService>();
-            app.Services.AddSingleton<IRelatorioMesService, RelatorioMesService>();
+            app.Services.AddScoped< IDBManager, NewSqlLiteDB.Repository.SqlLiteDbManager>();
+            app.Services.AddScoped<ICadastroLancamentoService, CadastroLancamentoService>();
+            app.Services.AddScoped<IRelatorioMesService, RelatorioMesService>();
+            app.Services.AddScoped<IMoedaService, MoedaService>();
         }
     }
 }

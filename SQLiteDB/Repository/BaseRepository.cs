@@ -1,20 +1,26 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Core.Interfaces.Repository;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using SQLiteDB.Exceptions;
 using SQLiteDB.SQLiteModels;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Data;
 using System.Data.Common;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
 namespace SQLiteDB.Repository
 {
-    public class BaseRepository<TEntity> where TEntity : SqlLiteModel
-    {
-        protected AppDBContext _db;
-        public BaseRepository()
-        {
-            _db = new AppDBContext();
+    public class BaseRepository<TEntity> where TEntity : SqlLiteModel 
+    { 
+
+        public BaseRepository(IDBTransaction dBTransaction)
+        { 
+            if(dBTransaction is SqlLiteDbTransaction dbTransaction)
+            {
+                this.DataBaseTransaction = dbTransaction.Database;
+            }
         }
 
         public static string ObtenhaPropriedadesFromEntity<TEntity>() where TEntity : SqlLiteModel
@@ -109,7 +115,7 @@ FROM {GetTableName()}
 WHERE {nameof(SqlLiteModel.Id)} = {{0}}";
 
             var formatedString = FormattableStringFactory.Create(query, id);
-            var elemento = await _db.Database.SqlQuery<TEntity>(formatedString).ToListAsync();
+            var elemento = await DataBaseTransaction.SqlQuery<TEntity>(formatedString).ToListAsync();
             return elemento?.FirstOrDefault();
         }
 
@@ -121,7 +127,7 @@ SELECT
 FROM {GetTableName()}";
 
             var formatedString = FormattableStringFactory.Create(query);
-            return await _db.Database.SqlQuery<TEntity>(formatedString).ToListAsync();
+            return await DataBaseTransaction.SqlQuery<TEntity>(formatedString).ToListAsync();
 
         }
 
@@ -137,6 +143,8 @@ FROM {GetTableName()}";
             }
             return tabelaProperty.Name;
         }
-        protected DbConnection DbConnection => _db.Database.GetDbConnection();
+       //protected DbConnection DbConnection => _db.Database.GetDbConnection();
+
+        public DatabaseFacade DataBaseTransaction { get; }
     }
 }

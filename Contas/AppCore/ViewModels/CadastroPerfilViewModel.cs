@@ -25,7 +25,7 @@ namespace Contas.AppCore.ViewModels
 
         public async override Task OnAppearingAsync(object parametro)
         {
-            var perfil = await perfilRepository.GetPerfil() ?? new Perfil();
+            var perfil = await perfilRepository.GetPerfilAsync() ?? new Perfil();
             Perfil = new PerfilAppModel()
             {
                 Perfil = perfil,
@@ -46,7 +46,7 @@ namespace Contas.AppCore.ViewModels
                     Nome = Perfil.NomeUsuario
                 };
 
-                await perfilRepository.Salve(novoPerfil);
+                await perfilRepository.SaveAsync(novoPerfil);
                 await AppPopupPage.ShowSucesso("Sucesso", "Baixa realizada");
             }
             catch (Exception e)

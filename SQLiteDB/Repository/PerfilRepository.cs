@@ -11,6 +11,10 @@ namespace SQLiteDB.Repository
 {
     public class PerfilRepository : BaseRepository<PerfilLiteModel>, IPerfilRepository
     {
+        public PerfilRepository(IDBTransaction dBTransaction) : base(dBTransaction)
+        {
+        }
+
         public async Task<Perfil> GetPerfil()
         {
             var query = FormattableStringFactory.Create(@$"
@@ -18,7 +22,7 @@ SELECT
 {ObtenhaPropriedadesFromEntity<PerfilLiteModel>()}
 FROM PERFIL");
 
-            var elements = await _db.Database.SqlQuery<PerfilLiteModel>(query).ToListAsync();
+            var elements = await DataBaseTransaction.SqlQuery<PerfilLiteModel>(query).ToListAsync();
             if (elements.Any())
             {
                 return PerfilLiteModel.FromPerfilLiteModel(elements.First());
@@ -46,13 +50,13 @@ FROM PERFIL");
             var newLancamento = PerfilLiteModel.FromPerfil(perfil);
 
             var updateQuery = CreateUpdateQuery(oldLancamento, newLancamento);
-            await _db.Database.ExecuteSqlAsync(updateQuery);
+            await DataBaseTransaction.ExecuteSqlAsync(updateQuery);
         }
 
         private async Task InsertAsync(Perfil perfil)
         {
             var queryFormadata = CreateInsertQuery(PerfilLiteModel.FromPerfil(perfil));
-            await _db.Database.ExecuteSqlAsync(queryFormadata);
+            await DataBaseTransaction.ExecuteSqlAsync(queryFormadata);
         }
     }
 }

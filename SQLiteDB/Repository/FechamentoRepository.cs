@@ -11,8 +11,16 @@ namespace SQLiteDB.Repository
 {
     public class FechamentoRepository : BaseRepository<BaixaLiteModel>, IFechamentoRepository
     {
-        public Task ApagueFechamentosDaMoeda(string iDMoeda)
+        public FechamentoRepository(IDBTransaction dBTransaction) : base(dBTransaction)
         {
+        }
+
+        public Task ApagueFechamentosDaMoedaAsync(string iDMoeda, System.Data.IDbTransaction? transaction)
+        {
+            if (transaction != null && transaction is System.Data.Common.DbTransaction dbTransaction)
+            {
+                DataBaseTransaction.UseTransaction(dbTransaction);
+            }
             throw new NotImplementedException();
         }
 
@@ -23,7 +31,7 @@ SELECT
 *
 FROM BAIXA WHERE DIA = {0} AND MES = {1} AND MOEDAID = {2}", mes, ano, idMoeda);
 
-            var baixa = await _db.Database.SqlQuery<BaixaLiteModel>(query).FirstOrDefaultAsync();
+            var baixa = await DataBaseTransaction.SqlQuery<BaixaLiteModel>(query).FirstOrDefaultAsync();
             if(baixa != null)
             {
                 return new Baixa()

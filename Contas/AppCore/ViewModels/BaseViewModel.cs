@@ -14,8 +14,13 @@ namespace Contas.AppCore.ViewModels
 
         public Page Page { get; set;  }
 
+        private readonly IServiceScope _scope;
+
         public BaseViewModel()
         {
+            var scopeService = App.ServiceProvider.GetRequiredService<IServiceScopeFactory>();
+            _scope = scopeService.CreateScope();
+
             var tipo = this.GetType();
             var propriedades = tipo.GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
                                    .Where(p => p.CanRead && p.CanWrite && p.GetCustomAttribute<DependentAttribute>() != null);
@@ -24,11 +29,9 @@ namespace Contas.AppCore.ViewModels
                 if (prop.SetMethod == null || prop.GetMethod == null)
                 {
                     throw new AppException($"Propriedade {prop.Name} deve ter get e set methods");
-                }
+                } 
 
-                IServiceProvider provider = App.ServiceProvider;
-
-                var service = provider.GetService(prop.PropertyType);
+                var service = _scope.ServiceProvider.GetService(prop.PropertyType);
                 if (service == null)
                 {
                     AppPopupPage.ShowErro("Erro", $"Serviço {prop.Name} não registrado");

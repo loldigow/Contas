@@ -97,7 +97,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\Core\Core.csproj" />
-	  <ProjectReference Include="..\SQLiteDB\SQLiteDB.csproj" />
+	  <ProjectReference Include="..\NewSqlLiteDB\NewSqlLiteDB.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -107,6 +107,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiXaml Update="AppCore\Controles\AppCollapse.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="AppCore\Controles\AppEntry.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -128,6 +131,9 @@
 	  <MauiXaml Update="AppCore\Controles\PopupSelection.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="AppCore\Controles\Sample\CollapseSamplePage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="AppCore\Controles\Sample\LoadingSamplePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -141,6 +147,9 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="AppCore\Views\CadastroPerfilPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="AppCore\Views\ConfiguracoesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="AppCore\Views\MenuPage.xaml">

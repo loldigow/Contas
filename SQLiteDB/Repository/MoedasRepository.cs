@@ -1,5 +1,5 @@
 ﻿using Core.DTO;
-using Core.Interfaces.Repository; 
+using Core.Interfaces.Repository;
 using Core.Models;
 using Microsoft.EntityFrameworkCore;
 using SQLiteDB.SQLiteModels;
@@ -9,6 +9,10 @@ namespace SQLiteDB.Repository
 {
     public class MoedasRepository : BaseRepository<MoedaLiteModel>, IMoedasRepository
     {
+        public MoedasRepository(IDBTransaction dBTransaction) : base(dBTransaction)
+        {
+        }
+
         public async Task<List<Moeda>> GetMoedas()
         {
             var moedas = await All();
@@ -39,23 +43,40 @@ namespace SQLiteDB.Repository
             var newLancamento = MoedaLiteModel.FromMoeda(moeda);
 
             var updateQuery = CreateUpdateQuery(oldLancamento, newLancamento);
-            return await _db.Database.ExecuteSqlAsync(updateQuery);
+            return await DataBaseTransaction.ExecuteSqlAsync(updateQuery);
         }
 
         private async Task<int> InsertAsync(Moeda moeda)
         {
             var queryFormadata = CreateInsertQuery(MoedaLiteModel.FromMoeda(moeda));
-            return await _db.Database.ExecuteSqlAsync(queryFormadata);
+            return await DataBaseTransaction.ExecuteSqlAsync(queryFormadata);
         }
 
-        public Task<List<MoedaInfoDTO>> GetMoedasInfo()
+        public async Task<List<MoedaInfoDTO>> GetMoedasInfo()
         {
-            throw new NotImplementedException();
+            var query = $@"SELECT 
+M.Id AS {nameof(MoedaInfoDTO.IDMoeda)},
+M.Name AS {nameof(MoedaInfoDTO.Name)},
+(SELECT COUNT(1) FROM Lancamento l WHERE MoedaID = M.ID) AS {nameof(MoedaInfoDTO.QuantidadeLancamentos)},
+(SELECT SUM(L.VALOR) FROM Lancamento l WHERE MoedaID = M.ID)  AS {nameof(MoedaInfoDTO.Total)},
+M.Simbolo as {nameof(MoedaInfoDTO.Simbolo)} 
+FROM MOEDA M";
+
+            var formatedString = FormattableStringFactory.Create(query);
+            return await DataBaseTransaction.SqlQuery<MoedaInfoDTO>(formatedString).ToListAsync();
         }
 
-        public Task<bool> ApagueMoeda(string iDMoeda)
+        public Task<bool> ApagueMoeda(string iDMoeda, System.Data.IDbTransaction? transaction)
         {
-            throw new NotImplementedException();
+            if (transaction != null && transaction is System.Data.Common.DbTransaction dbTransaction)
+            {
+                DataBaseTransaction.UseTransaction(dbTransaction);
+            }
+
+            var query = @"DELETE FROM MOEDA WHERE ID = {0}";
+            var queryFormadata = FormattableStringFactory.Create(query, iDMoeda);
+            return DataBaseTransaction.ExecuteSqlAsync(queryFormadata).ContinueWith(t => t.Result > 0);
+
         }
 
         public async Task<Moeda> GetMoedaAsync(string idMoeda)
@@ -65,8 +86,8 @@ SELECT
 {ObtenhaPropriedadesFromEntity<MoedaLiteModel>()} 
 FROM MOEDA WHERE ID = {{0}}";
 
-            var formatedString = FormattableStringFactory.Create(query, idMoeda); 
-            var moeda = await _db.Database.SqlQuery<MoedaLiteModel>(formatedString).FirstOrDefaultAsync();
+            var formatedString = FormattableStringFactory.Create(query, idMoeda);
+            var moeda = await DataBaseTransaction.SqlQuery<MoedaLiteModel>(formatedString).FirstOrDefaultAsync();
             return MoedaLiteModel.FromMoedaLiteModel(moeda);
         }
     }

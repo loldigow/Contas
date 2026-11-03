@@ -3,21 +3,21 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SQLiteDB;
+using NewSqlLiteDB;
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
-    [DbContext(typeof(AppDBContext))]
+    [DbContext(typeof(SqlLiteDBContext))]
     partial class AppDBContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.18");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.BaixaLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.BaixaLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)
@@ -48,7 +48,7 @@ namespace SQLiteDB.Migrations
                     b.ToTable("Baixa", (string)null);
                 });
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.LancamentoLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.LancamentoLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)
@@ -90,7 +90,7 @@ namespace SQLiteDB.Migrations
                     b.ToTable("Lancamento", (string)null);
                 });
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.MoedaLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.MoedaLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)
@@ -113,7 +113,7 @@ namespace SQLiteDB.Migrations
                     b.ToTable("Moeda", (string)null);
                 });
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.PerfilLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.PerfilLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)

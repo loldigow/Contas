@@ -8,6 +8,10 @@ namespace SQLiteDB.Repository
 {
     public class ProximosLancamentosRepository : BaseRepository<SqlLiteModel>, IProximosLancamentosRepository
     {
+        public ProximosLancamentosRepository(IDBTransaction dBTransaction) : base(dBTransaction)
+        {
+        }
+
         public async Task<List<ProximosLancamentos>> ObtenhaProximosLancamentos()
         {
             var query = @$"
@@ -25,7 +29,7 @@ WHERE L.DATALANCAMENTO >= {{0}}
 ORDER BY DATALANCAMENTO
 LIMIT 15";
             var formatedString = FormattableStringFactory.Create(query, DateTime.Now.Date);
-            return await _db.Database.SqlQuery<ProximosLancamentos>(formatedString).ToListAsync();
+            return await DataBaseTransaction.SqlQuery<ProximosLancamentos>(formatedString).ToListAsync();
         }
     }
 }

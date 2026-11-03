@@ -49,7 +49,7 @@ namespace Contas.AppCore.ViewModels
         int parcelas;
 
         [ObservableProperty]
-        decimal totalParcelas; 
+        decimal totalParcelas;
 
         [ObservableProperty]
         string moedaSimbolo;
@@ -106,7 +106,7 @@ namespace Contas.AppCore.ViewModels
                 }
             }
         }
-         
+
         [RelayCommand]
         void AdicioneParcela(string parametro)
         {
@@ -147,7 +147,7 @@ namespace Contas.AppCore.ViewModels
                     BotaoBaixarVisivel = lancamento.TipoLancamento == TipoDeContaEnum.Saida && !lancamento.Baixado;
                     Editavel = false;
 
-                    var moeda = await moedasRepository.GetMoedaAsync(lancamento?.MoedaID);
+                    var moeda = await moedasRepository.GetAsync(lancamento?.MoedaID);
                     MoedaSimbolo = moeda.Simbolo;
 
                 }
@@ -200,8 +200,8 @@ namespace Contas.AppCore.ViewModels
                         Baixado = true,
                         ValorBaixa = valorBaixa.Value
                     };
-                    
-                    await _cadastroLancamentoService.BaixeLancamento(lancamento);
+
+                    await _cadastroLancamentoService.BaixeLancamentoAsync(lancamento);
                     Baixado = true;
 
                     await AppPopupPage.ShowSucesso("Sucesso", "Baixa realizada");
@@ -270,15 +270,14 @@ namespace Contas.AppCore.ViewModels
                         });
                     }
 
-                    if (await _cadastroLancamentoService.SalveAsync(listaDeLancamentos) == contador)
-                    {
-                        await AppPopupPage.ShowSucesso("Sucesso", "Lançamentos salvo com sucesso");
-                        var lancamento = listaDeLancamentos.FirstOrDefault();
-                        LancamentoAppModel.ID = lancamento.ID;
-                        LancamentoAppModel.Lancamento = lancamento;
-                        PodeParcelar = false;
-                        ParcelaAppModels.Clear();
-                    }
+                    await _cadastroLancamentoService.SalveSerieDeLancamentosAsync(listaDeLancamentos);
+                    await AppPopupPage.ShowSucesso("Sucesso", "Lançamentos salvo com sucesso");
+                    var lancamento = listaDeLancamentos.FirstOrDefault();
+                    LancamentoAppModel.ID = lancamento.ID;
+                    LancamentoAppModel.Lancamento = lancamento;
+                    PodeParcelar = false;
+                    ParcelaAppModels.Clear();
+
                 }
                 else
                 {
@@ -300,10 +299,11 @@ namespace Contas.AppCore.ViewModels
                         lancamento.CommandoID = LancamentoAppModel.Lancamento.CommandoID;
                     }
 
-                    if (await _cadastroLancamentoService.SalveAsync(lancamento) == 1)
-                    {
-                        await AppPopupPage.ShowSucesso("Sucesso", "Lançamento salvo com sucesso");
-                    }
+                    await _cadastroLancamentoService.SalveLancamentoAsync(lancamento);
+
+
+                    await AppPopupPage.ShowSucesso("Sucesso", "Lançamento salvo com sucesso");
+
 
                     LancamentoAppModel.ID = lancamento.ID;
                     BotaoBaixarVisivel = !lancamento.Baixado;
@@ -333,11 +333,11 @@ namespace Contas.AppCore.ViewModels
                 return false;
             }
 
-            if (string.IsNullOrEmpty(LancamentoAppModel.Observacao))
-            {
-                await AppPopupPage.ShowAlerta("Atenção", "Observação nao pode estar vazio");
-                return false;
-            }
+            //if (string.IsNullOrEmpty(LancamentoAppModel.Observacao))
+            //{
+            //    await AppPopupPage.ShowAlerta("Atenção", "Observação nao pode estar vazio");
+            //    return false;
+            //}
             return true;
         }
 
@@ -382,13 +382,13 @@ namespace Contas.AppCore.ViewModels
 
             if (formaExclusao == OpcaoExlusaoEnum.EXCLUIRREGISTRO)
             {
-                await _cadastroLancamentoService.ExcluaLancamento(LancamentoAppModel.ID);
+                await _cadastroLancamentoService.ExcluaLancamentoAsync(LancamentoAppModel.ID);
                 await AppPopupPage.ShowSucesso("Sucesso", "Lançamento excluido com sucesso");
             }
 
             if (formaExclusao == OpcaoExlusaoEnum.EXCLUIRSERIE)
             {
-                await _cadastroLancamentoService.ExcluaSerieDeLancamentos(LancamentoAppModel.Lancamento.CommandoID);
+                await _cadastroLancamentoService.ExcluaSerieDeLancamentosAsync(LancamentoAppModel.Lancamento.CommandoID);
                 await AppPopupPage.ShowSucesso("Sucesso", "Lançamentos excluidos com sucesso");
             }
 

@@ -9,6 +9,7 @@ namespace Contas.AppCore.Models
         public string Name { get; set; }
         public int QuantidadeLancamentos { get; set; }
         public decimal Total { get; set; }
+        public string Simbolo { get; set; }
 
 
         public static GestaoMoedaCardModel FromMoedaInfoDTO(MoedaInfoDTO moedaInfoDTO)
@@ -18,7 +19,8 @@ namespace Contas.AppCore.Models
                 IDMoeda = moedaInfoDTO.IDMoeda,
                 Name = moedaInfoDTO.Name,
                 QuantidadeLancamentos = moedaInfoDTO.QuantidadeLancamentos,
-                Total = moedaInfoDTO.Total 
+                Total = moedaInfoDTO.Total,
+                Simbolo = moedaInfoDTO.Simbolo
             };
         }
 

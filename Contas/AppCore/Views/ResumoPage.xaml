@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <view:BaseView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Contas.AppCore.Views.ResumoPage"
-             xmlns:view="clr-namespace:Contas.AppCore.Views" 
-             xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
-             xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               x:Class="Contas.AppCore.Views.ResumoPage"
+               xmlns:view="clr-namespace:Contas.AppCore.Views" 
+               xmlns:viewModel="clr-namespace:Contas.AppCore.ViewModels" 
+               xmlns:controles="clr-namespace:Contas.AppCore.Controles" 
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
                NavigationPage.HasNavigationBar="false"
                SafeAreaEdges="none"
                x:Name="ResumoPageView"
-             Title="ResumoPage">
+               Title="ResumoPage">
     <view:BaseView.BindingContext>
         <viewModel:ResumoViewModel/>
     </view:BaseView.BindingContext>
-    <Grid RowDefinitions="auto,auto,*, auto,auto">
-        <Grid Grid.Row="0" ColumnDefinitions="auto, *, auto" Padding="15" >
+    <Grid RowDefinitions="auto,*, auto">
+        <Grid Grid.Row="0" ColumnDefinitions="auto, *, auto" Padding="5"  >
             <controles:FontAwesome Icon="ChevronLeft" HorizontalTextAlignment="Center" Padding="10"   VerticalTextAlignment="Center" FontSize="Subtitle" Grid.Column="0" >
                 <controles:FontAwesome.GestureRecognizers>
                     <TapGestureRecognizer Command="{Binding TroqueDataCommand}" CommandParameter="-"/>
@@ -26,91 +27,218 @@
                 </controles:FontAwesome.GestureRecognizers>
             </controles:FontAwesome>
         </Grid>
-        
-        <Grid ColumnDefinitions="*,auto" Margin="15" Grid.Row="1" >
-            <controles:AppLabel Grid.Column="0" Text="Acumulado do ultimo mês" FontSize="Body"/>
-            <controles:AppLabel Grid.Column="1">
-                <controles:AppLabel.FormattedText>
-                    <FormattedString>
-                        <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AcumuladoDoUltimoMes, StringFormat='{0:F2} '}"/>
-                        <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
-                    </FormattedString>
-                </controles:AppLabel.FormattedText>
-            </controles:AppLabel> 
-        </Grid>
-
-        <CollectionView Grid.Row="2" ItemsSource="{Binding Cards}" IsGrouped="True" Margin="15" HorizontalScrollBarVisibility="Never" VerticalScrollBarVisibility="Never">
-            <CollectionView.EmptyViewTemplate>
-                <DataTemplate>
-                    <controles:AppLabel Text="Sem registros" HorizontalOptions="Center"/>
-                </DataTemplate>
-            </CollectionView.EmptyViewTemplate>
-            <CollectionView.GroupHeaderTemplate>
-                <DataTemplate>
-                    <Grid ColumnDefinitions="*,*" BackgroundColor="#3c3c3c">
-                        <controles:AppLabel Text="{Binding Dia}" HorizontalTextAlignment="Start" Grid.Column="0" TextColor="White" Margin="10" />
-                        <controles:AppLabel Text="{Binding TotalDoDia, StringFormat='{0:F2}'}" HorizontalTextAlignment="End" Grid.Column="1" TextColor="White" Margin="10" />
+        <StackLayout Grid.Row="1" >
+            <controles:AppCollapse >
+                <controles:AppCollapse.Head>
+                    <Grid ColumnDefinitions="2*,*" Grid.Row="0" Margin="15">
+                        <StackLayout Grid.Column="0" Margin="10">
+                            <Grid ColumnDefinitions="*,auto">
+                                <controles:AppLabel Grid.Column="0" Text="Acumulado do ultimo mês" FontSize="10"/>
+                                <controles:AppLabel Grid.Column="1" FontSize="10">
+                                    <controles:AppLabel.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AcumuladoDoUltimoMes, StringFormat='{0:F2} '}"/>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
+                                        </FormattedString>
+                                    </controles:AppLabel.FormattedText>
+                                </controles:AppLabel>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,auto">
+                                <controles:AppLabel Grid.Column="0" Text="Total Lançamentos" FontSize="10"/>
+                                <controles:AppLabel Grid.Column="1" FontSize="10">
+                                    <controles:AppLabel.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Contas}"/>
+                                        </FormattedString>
+                                    </controles:AppLabel.FormattedText>
+                                </controles:AppLabel>
+                            </Grid>
+                        </StackLayout>
+                        <StackLayout  Grid.Column="1" Margin="10">
+                            <Grid ColumnDefinitions="*,auto" >
+                                <controles:AppLabel Grid.Column="0" Text="Entradas:" FontSize="10"/>
+                                <controles:AppLabel Grid.Column="1" FontSize="10">
+                                    <controles:AppLabel.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalEntradasFinalDoMes, StringFormat='+ {0:F2} '}"/>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
+                                        </FormattedString>
+                                    </controles:AppLabel.FormattedText>
+                                </controles:AppLabel>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,auto">
+                                <controles:AppLabel Grid.Column="0" Text="Saídas:" FontSize="10"/>
+                                <controles:AppLabel Grid.Column="1" FontSize="10">
+                                    <controles:AppLabel.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalSaidasFinalDoMes, StringFormat='- {0:F2} '}"/>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
+                                        </FormattedString>
+                                    </controles:AppLabel.FormattedText>
+                                </controles:AppLabel>
+                            </Grid>
+                            <Grid ColumnDefinitions="*,auto" >
+                                <controles:AppLabel Grid.Column="0" Text="Total" FontSize="10"/>
+                                <controles:AppLabel Grid.Column="1" FontSize="10">
+                                    <controles:AppLabel.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalFinalDoMes, StringFormat='{0:F2} '}"/>
+                                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
+                                        </FormattedString>
+                                    </controles:AppLabel.FormattedText>
+                                </controles:AppLabel>
+                            </Grid>
+                        </StackLayout>
                     </Grid>
-                </DataTemplate>
-            </CollectionView.GroupHeaderTemplate> 
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid ColumnDefinitions="*, auto" >
-                        <Grid.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AbraContaCommand}" CommandParameter="{Binding .}"/>
-                        </Grid.GestureRecognizers>
-                        <controles:AppLabel Text="{Binding Nome}" Grid.Column="0" VerticalTextAlignment="Center"  HorizontalTextAlignment="Start" TextColor="{Binding Cor}"  Margin="10"/>
-                        <controles:AppLabel Grid.Column="1" TextColor="{Binding Cor}" VerticalTextAlignment="Center" >
+                </controles:AppCollapse.Head>
+                <controles:AppCollapse.Body>
+                    <CollectionView Grid.Row="2" ItemsSource="{Binding Cards}" x:Name="CollectionViewCollapse" IsGrouped="True" Margin="15" HorizontalScrollBarVisibility="Never" VerticalScrollBarVisibility="Never">
+                        <CollectionView.EmptyViewTemplate>
+                            <DataTemplate>
+                                <controles:AppLabel Text="Sem registros" HorizontalOptions="Center"/>
+                            </DataTemplate>
+                        </CollectionView.EmptyViewTemplate>
+                        <CollectionView.GroupHeaderTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,*" BackgroundColor="#3c3c3c">
+                                    <controles:AppLabel Text="{Binding Dia}" HorizontalTextAlignment="Start" Grid.Column="0" TextColor="White" Margin="10" />
+                                    <controles:AppLabel Text="{Binding TotalDoDia, StringFormat='{0:F2}'}" HorizontalTextAlignment="End" Grid.Column="1" TextColor="White" Margin="10" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.GroupHeaderTemplate>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*, auto" >
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AbraContaCommand}" CommandParameter="{Binding .}"/>
+                                    </Grid.GestureRecognizers>
+                                    <controles:AppLabel Text="{Binding Nome}" Grid.Column="0" VerticalTextAlignment="Center"  HorizontalTextAlignment="Start" TextColor="{Binding Cor}"  Margin="10"/>
+                                    <controles:AppLabel Grid.Column="1" TextColor="{Binding Cor}" VerticalTextAlignment="Center" >
+                                        <controles:AppLabel.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Direcao}"/>
+                                                <Span Text="{Binding Valor}"/>
+                                            </FormattedString>
+                                        </controles:AppLabel.FormattedText>
+                                    </controles:AppLabel>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </controles:AppCollapse.Body>
+            </controles:AppCollapse>
+        </StackLayout> 
+        
+        <!--<Grid Grid.Row="1" RowDefinitions="auto,*">
+            <Grid ColumnDefinitions="*,2*,2*" Grid.Row="0" Margin="15">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped"/>
+                </Grid.GestureRecognizers>
+
+                <controles:FontAwesome x:Name="FontAwesomeIconCollapse"
+                                       VerticalTextAlignment="Center" 
+                                       Grid.Column="0"
+                                       Margin="10"
+                                       Icon="ChevronUp" 
+                                       FontSize="25"/>
+
+                <StackLayout Grid.Column="1" Margin="10">
+                    <Grid ColumnDefinitions="*,auto"> 
+                        <controles:AppLabel Grid.Column="0" Text="Acumulado do ultimo mês" FontSize="Body"/>
+                        <controles:AppLabel Grid.Column="1">
                             <controles:AppLabel.FormattedText>
                                 <FormattedString>
-                                    <Span Text="{Binding Direcao}"/>
-                                    <Span Text="{Binding Valor}"/>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AcumuladoDoUltimoMes, StringFormat='{0:F2} '}"/>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
+                                </FormattedString>
+                            </controles:AppLabel.FormattedText>
+                        </controles:AppLabel>
+                    </Grid> 
+                    <Grid ColumnDefinitions="*,auto"> 
+                        <controles:AppLabel Grid.Column="0" Text="Total Lançamentos" FontSize="Body"/>
+                        <controles:AppLabel Grid.Column="1">
+                            <controles:AppLabel.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Contas}"/> 
+                                </FormattedString>
+                            </controles:AppLabel.FormattedText>
+                        </controles:AppLabel>
+                    </Grid> 
+                </StackLayout>
+
+                <StackLayout  Grid.Column="2" Margin="10">
+                    <Grid ColumnDefinitions="*,auto" >
+                        <controles:AppLabel Grid.Column="0" Text="Entradas:" FontSize="Body"/>
+                        <controles:AppLabel Grid.Column="1" FontSize="Body">
+                            <controles:AppLabel.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalEntradasFinalDoMes, StringFormat='+ {0:F2} '}"/>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
                                 </FormattedString>
                             </controles:AppLabel.FormattedText>
                         </controles:AppLabel>
                     </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                    <Grid ColumnDefinitions="*,auto">
+                        <controles:AppLabel Grid.Column="0" Text="Saídas:" FontSize="Body"/>
+                        <controles:AppLabel Grid.Column="1" FontSize="Body">
+                            <controles:AppLabel.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalSaidasFinalDoMes, StringFormat='- {0:F2} '}"/>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
+                                </FormattedString>
+                            </controles:AppLabel.FormattedText>
+                        </controles:AppLabel>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,auto" >
+                        <controles:AppLabel Grid.Column="0" Text="Total" FontSize="Body"/>
+                        <controles:AppLabel Grid.Column="1" FontSize="Body">
+                            <controles:AppLabel.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalFinalDoMes, StringFormat='{0:F2} '}"/>
+                                    <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
+                                </FormattedString>
+                            </controles:AppLabel.FormattedText>
+                        </controles:AppLabel>
+                    </Grid>
+                </StackLayout> 
+            </Grid>
 
-        <StackLayout Margin="15" Grid.Row="3" >
-            <Grid ColumnDefinitions="*,auto" >
-                <controles:AppLabel Grid.Column="0" Text="Entradas:" FontSize="Body"/>
-                <controles:AppLabel Grid.Column="1" FontSize="Body">
-                    <controles:AppLabel.FormattedText>
-                        <FormattedString>
-                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalEntradasFinalDoMes, StringFormat='+ {0:F2} '}"/>
-                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
-                        </FormattedString>
-                    </controles:AppLabel.FormattedText>
-                </controles:AppLabel> 
-            </Grid>
-            <Grid ColumnDefinitions="*,auto"  >
-                <controles:AppLabel Grid.Column="0" Text="Saídas:" FontSize="Body"/>
-                <controles:AppLabel Grid.Column="1" FontSize="Body">
-                    <controles:AppLabel.FormattedText>
-                        <FormattedString>
-                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalSaidasFinalDoMes, StringFormat='- {0:F2} '}"/>
-                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
-                        </FormattedString>
-                    </controles:AppLabel.FormattedText>
-                </controles:AppLabel>
- 
-            </Grid>
-            <Grid ColumnDefinitions="*,auto" >
-                <controles:AppLabel Grid.Column="0" Text="Total" FontSize="Body"/>
-                <controles:AppLabel Grid.Column="1" FontSize="Body">
-                    <controles:AppLabel.FormattedText>
-                        <FormattedString>
-                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.TotalFinalDoMes, StringFormat='{0:F2} '}"/>
-                            <Span Text="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.Moeda.Simbolo}"/>
-                        </FormattedString>
-                    </controles:AppLabel.FormattedText>
-                </controles:AppLabel> 
-            </Grid>
-        </StackLayout>
 
-        <controles:AppBorder Grid.Row="4" BackgroundColor="#293138">
+            <CollectionView Grid.Row="2" ItemsSource="{Binding Cards}" x:Name="CollectionViewCollapse" IsGrouped="True" Margin="15" HorizontalScrollBarVisibility="Never" VerticalScrollBarVisibility="Never">
+                <CollectionView.EmptyViewTemplate>
+                    <DataTemplate>
+                        <controles:AppLabel Text="Sem registros" HorizontalOptions="Center"/>
+                    </DataTemplate>
+                </CollectionView.EmptyViewTemplate>
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,*" BackgroundColor="#3c3c3c">
+                            <controles:AppLabel Text="{Binding Dia}" HorizontalTextAlignment="Start" Grid.Column="0" TextColor="White" Margin="10" />
+                            <controles:AppLabel Text="{Binding TotalDoDia, StringFormat='{0:F2}'}" HorizontalTextAlignment="End" Grid.Column="1" TextColor="White" Margin="10" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*, auto" >
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference ResumoPageView}, Path=BindingContext.AbraContaCommand}" CommandParameter="{Binding .}"/>
+                            </Grid.GestureRecognizers>
+                            <controles:AppLabel Text="{Binding Nome}" Grid.Column="0" VerticalTextAlignment="Center"  HorizontalTextAlignment="Start" TextColor="{Binding Cor}"  Margin="10"/>
+                            <controles:AppLabel Grid.Column="1" TextColor="{Binding Cor}" VerticalTextAlignment="Center" >
+                                <controles:AppLabel.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding Direcao}"/>
+                                        <Span Text="{Binding Valor}"/>
+                                    </FormattedString>
+                                </controles:AppLabel.FormattedText>
+                            </controles:AppLabel>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>--> 
+        <controles:AppBorder Grid.Row="2" BackgroundColor="#293138">
             <controles:AppBorder.StrokeShape>
                 <RoundRectangle CornerRadius="15,15,0,0" />
             </controles:AppBorder.StrokeShape>

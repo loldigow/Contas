@@ -4,23 +4,23 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SQLiteDB;
+using NewSqlLiteDB;
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
-    [DbContext(typeof(AppDBContext))]
-    [Migration("20260826180835_260820261507")]
-    partial class _260820261507
+    [DbContext(typeof(SqlLiteDBContext))]
+    [Migration("20261016010216_15102027")]
+    partial class _15102027
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.18");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.BaixaLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.BaixaLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)
@@ -51,7 +51,7 @@ namespace SQLiteDB.Migrations
                     b.ToTable("Baixa", (string)null);
                 });
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.LancamentoLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.LancamentoLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)
@@ -93,7 +93,7 @@ namespace SQLiteDB.Migrations
                     b.ToTable("Lancamento", (string)null);
                 });
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.MoedaLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.MoedaLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)
@@ -116,7 +116,7 @@ namespace SQLiteDB.Migrations
                     b.ToTable("Moeda", (string)null);
                 });
 
-            modelBuilder.Entity("SQLiteDB.SQLiteModels.PerfilLiteModel", b =>
+            modelBuilder.Entity("NewSqlLiteDB.SQLiteModels.PerfilLiteModel", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(36)

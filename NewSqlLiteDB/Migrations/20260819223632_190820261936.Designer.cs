@@ -3,16 +3,15 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SQLiteDB;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion; 
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
-    [DbContext(typeof(AppDBContext))]
-    [Migration("20260805135430_flagBaixado")]
-    partial class flagBaixado
+    [DbContext(typeof(SqlLiteDBContext))]
+    [Migration("20260819223632_190820261936")]
+    partial class _190820261936
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -55,10 +54,18 @@ namespace SQLiteDB.Migrations
                     b.Property<bool>("Baixado")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("CommandoID")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("DataLancamento")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MoedaID")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -72,9 +79,35 @@ namespace SQLiteDB.Migrations
                     b.Property<decimal>("Valor")
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("ValorBaixa")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.ToTable("Lancamento", (string)null);
+                });
+
+            modelBuilder.Entity("SQLiteDB.SQLiteModels.MoedaLiteModel", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Simbolo")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Moeda", (string)null);
                 });
 #pragma warning restore 612, 618
         }

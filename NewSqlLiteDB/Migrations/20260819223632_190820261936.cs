@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
     /// <inheritdoc />
     public partial class _190820261936 : Migration

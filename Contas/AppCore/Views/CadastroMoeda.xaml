@@ -29,7 +29,6 @@
                 <controles:AppButtom Text="Salvar" Command="{Binding SalvarCommand}" IsVisible="{Binding SalvarIsVisible}"/>
                 <controles:AppButtom Text="Voltar" Command="{Binding VoltarCommand}"/>
             </StackLayout>
-        </controles:AppBorder>
-        
+        </controles:AppBorder> 
     </Grid>
 </view:BaseView>

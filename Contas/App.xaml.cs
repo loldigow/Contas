@@ -1,4 +1,5 @@
-﻿using Contas.AppCore.ViewModels;
+﻿using Contas.AppCore.Controles.Sample;
+using Contas.AppCore.ViewModels;
 using Contas.AppCore.Views;
 
 namespace Contas
@@ -9,6 +10,7 @@ namespace Contas
         public App(IServiceProvider serviceProvider)
         {
             InitializeComponent();
+            //App.Current.MainPage = new CollapseSamplePage();
             ServiceProvider = serviceProvider;
             var splash = new SplashScreen();
             App.Current.MainPage = splash;

@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Core.Interfaces.Repository
+{
+    public interface IDbContextTransaction : IDisposable
+    {
+        Guid TransactionId { get; }
+        void Commit();
+        Task CommitAsync(CancellationToken cancellationToken = default);
+        void Rollback();
+        Task RollbackAsync(CancellationToken cancellationToken = default);
+
+    }
+}

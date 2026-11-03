@@ -1,0 +1,21 @@
+﻿using Core.Enumeradores;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace NewSqlLiteDB.SQLiteModels
+{
+    [Table("Lancamento")]
+    public class LancamentoLiteModel : SqlLiteModel
+    {
+        public string Nome { get; set; }
+        public string Descricao { get; set; }
+        public decimal Valor { get; set; }
+        public DateTime DataLancamento { get; set; }
+        public bool Baixado { get; set; } = false;
+        public decimal ValorBaixa { get; set; } = 0;
+        public TipoDeContaEnum TipoLancamento { get; set; }
+        [MaxLength(36)]
+        public string? CommandoID { get; set; }
+        public string MoedaID { get; set; } 
+    }
+}

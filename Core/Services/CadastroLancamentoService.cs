@@ -12,39 +12,38 @@ namespace Core.Services
         {
             _repo = lancamentoRepository;
         }
+         
 
-        public async Task<int> BaixeLancamento(Lancamento lancamento)
+        public async Task BaixeLancamentoAsync(Lancamento lancamento)
         {
-            return await _repo.BaixeLancamento(lancamento);
+            await _repo.BaixeLancamento(lancamento);
         }
 
-        public async Task<int> ExcluaLancamento(string idLancamento)
+        public async Task ExcluaLancamentoAsync(string idLancamento)
         {
-            return await _repo.ExcluaLancamento(idLancamento);
+            await _repo.ExcluaLancamento(idLancamento);
         }
 
-        public async Task<int> ExcluaSerieDeLancamentos(string iDCommandos)
+        public async Task ExcluaSerieDeLancamentosAsync(string iDCommandos)
         {
-            return await _repo.ExcluaSerieDeLancamentos(iDCommandos);
+            await _repo.ExcluaSerieDeLancamentos(iDCommandos);
         }
 
-        public async Task<int> SalveAsync(Lancamento lancamento)
+        public async Task SalveLancamentoAsync(Lancamento lancamento)
         {
             if (lancamento.TipoLancamento == Enumeradores.TipoDeContaEnum.Entrada)
                 lancamento.Baixado = true; 
-            return await _repo.SalveAsync(lancamento);
+            await _repo.SaveAsync(lancamento);
         } 
 
-        public async Task<int> SalveAsync(List<Lancamento> lancamentos)
-        {
-            var total = 0;
+        public async Task SalveSerieDeLancamentosAsync(List<Lancamento> lancamentos)
+        { 
             var comandoGuid = Guid.NewGuid().ToString();
             foreach (var lancamento in lancamentos)
             {
                 lancamento.CommandoID = comandoGuid;
-                total += await _repo.SalveAsync(lancamento);
-            }
-            return total;
+                await _repo.SaveAsync(lancamento);
+            } 
         }
     }
 }

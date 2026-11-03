@@ -1,15 +1,16 @@
 ﻿using Core.Model;
 using Core.Models;
+using System.Data;
 
 namespace Core.Interfaces.Repository
 {
-    public interface ILancamentoRepository
+    public interface ILancamentoRepository : IRepository<Lancamento>
     { 
         Task<List<Lancamento>> ObtenhaLancamentosDoMes(string moeda, int mes, int ano);   
-        Task<int> SalveAsync(Lancamento lancamento); 
         Task<int> BaixeLancamento(Lancamento lancamento);
-        Task<int> ExcluaLancamento(string idLancamento);
-        Task<int> ExcluaSerieDeLancamentos(string iDCommandos);
+        Task<int> ExcluaLancamento(string idLancamento, IDbContextTransaction? transaction = null);
+        Task<int> ExcluaSerieDeLancamentos(string iDCommandos, IDbContextTransaction? transaction = null);
         Task<Lancamento> GetLancamento(string idLancamento);
+        Task ExcluaLancamentosDaMoedaAsync(string iDMoeda, IDbContextTransaction? transaction = null);
     }
 }

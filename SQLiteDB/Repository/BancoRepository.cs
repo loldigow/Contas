@@ -1,19 +1,19 @@
 ﻿using Core.Interfaces.Repository;
-using Microsoft.EntityFrameworkCore;
-using System.Runtime.CompilerServices;
+using Microsoft.EntityFrameworkCore; 
 
 namespace SQLiteDB.Repository
 {
     public class BancoRepository : IBancoRepository
     {
         AppDBContext dbContext;
-        public BancoRepository()
+        public BancoRepository(IDBTransaction dBTransaction)
         {
+            var teste = dBTransaction.
             dbContext = new AppDBContext();
         }
         public async Task CarregueMigrationAsync()
         {
-            await dbContext.Database.MigrateAsync();
+            await DataBaseTransaction.MigrateAsync();
         }
 
         public string ExportarBancoDeDados()

@@ -2,7 +2,8 @@
 using Contas.AppCore.Attributes;
 using Contas.AppCore.Controles; 
 using Contas.AppCore.Views;
-using Core.Interfaces.Repository; 
+using Core.Interfaces.Repository;
+using Core.Interfaces.Services;
 
 namespace Contas.AppCore.ViewModels
 {
@@ -14,13 +15,14 @@ namespace Contas.AppCore.ViewModels
         [ObservableProperty]
         string versao;
 
-        [Dependent]
-        IBancoRepository _bancoRepository { get; set; }
+        //[Dependent]
+        IDBManager _bancoRepository { get; set; }
 
         public async Task  CarregueAplicacao()
         {
             try
             {
+                _bancoRepository = App.ServiceProvider.GetRequiredService<IDBManager>();
                 var versaoDoBanco = _bancoRepository.ObtenhaVersao();
                 Versao = versaoDoBanco;
                 await _bancoRepository.CarregueMigrationAsync();

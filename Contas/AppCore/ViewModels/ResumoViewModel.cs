@@ -47,6 +47,9 @@ namespace Contas.AppCore.ViewModels
         bool podeAdicionarContas;
 
         [ObservableProperty]
+        int contas;
+
+        [ObservableProperty]
         bool mesDisponivelParaBaixar;
         [RelayCommand]
         async Task FecharMes()
@@ -112,6 +115,7 @@ namespace Contas.AppCore.ViewModels
                 PodeAdicionarContas = relatorio.BaixaDoMes == null;
                 MesDisponivelParaBaixar = relatorio.BaixaDoMes == null && 
                                             DateTime.Now.Date > new DateTime(Data.Year, Data.Month, 1).AddMonths(1).AddDays(-1);
+                Contas = relatorio.Lancamentos.Count();
 
                 AcumuladoDoUltimoMes = acumulado;
                 foreach (var lancamento in relatorio.Lancamentos.GroupBy(x => x.Data.Day).OrderBy(x => x.Key))

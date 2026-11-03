@@ -51,9 +51,12 @@
                                 MyPickerEnabled="{Binding PodeMudarTipoDeLancamento}"
                                 OnItemChanged="{Binding AoTrocarTipoDeContaCommand}"
                                 Valor="{Binding LancamentoAppModel.TipoLancamento}" />
-
+                
                 <Grid IsVisible="{Binding PodeParcelar}">
-                    <Border BackgroundColor="Transparent">
+                    <StackLayout>
+                        
+                    </StackLayout>
+                    <Border BackgroundColor="Green">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10" />
                         </Border.StrokeShape>

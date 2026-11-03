@@ -2,27 +2,28 @@
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
     /// <inheritdoc />
-    public partial class _07082026 : Migration
+    public partial class _070820261909 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<decimal>(
-                name: "ValorBaixa",
+            migrationBuilder.AddColumn<string>(
+                name: "CommandoID",
                 table: "Lancamento",
                 type: "TEXT",
+                maxLength: 36,
                 nullable: false,
-                defaultValue: 0m);
+                defaultValue: "");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropColumn(
-                name: "ValorBaixa",
+                name: "CommandoID",
                 table: "Lancamento");
         }
     }

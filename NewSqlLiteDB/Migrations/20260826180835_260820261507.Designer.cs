@@ -3,16 +3,15 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SQLiteDB;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion; 
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
-    [DbContext(typeof(AppDBContext))]
-    [Migration("20260804185956_Incio")]
-    partial class Incio
+    [DbContext(typeof(SqlLiteDBContext))]
+    [Migration("20260826180835_260820261507")]
+    partial class _260820261507
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -35,6 +34,11 @@ namespace SQLiteDB.Migrations
                     b.Property<int>("Mes")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("MoedaId")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
                     b.Property<decimal>("ValorEsperado")
                         .HasColumnType("TEXT");
 
@@ -52,10 +56,21 @@ namespace SQLiteDB.Migrations
                         .HasMaxLength(36)
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("Baixado")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CommandoID")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("DataLancamento")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MoedaID")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -69,9 +84,50 @@ namespace SQLiteDB.Migrations
                     b.Property<decimal>("Valor")
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("ValorBaixa")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("Id");
 
                     b.ToTable("Lancamento", (string)null);
+                });
+
+            modelBuilder.Entity("SQLiteDB.SQLiteModels.MoedaLiteModel", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Sigla")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Simbolo")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Moeda", (string)null);
+                });
+
+            modelBuilder.Entity("SQLiteDB.SQLiteModels.PerfilLiteModel", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(36)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Perfil", (string)null);
                 });
 #pragma warning restore 612, 618
         }

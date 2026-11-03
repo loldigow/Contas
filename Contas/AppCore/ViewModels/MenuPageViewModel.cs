@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using Contas.AppCore.Attributes;
 using Contas.AppCore.Controles;
 using Contas.AppCore.Models;
-using Contas.AppCore.Parametros;
 using Contas.AppCore.Views;
 using Core.Interfaces.Repository;
 using Core.Models;
@@ -74,7 +73,7 @@ namespace Contas.AppCore.ViewModels
         private async Task CarregueMoedas()
         {
             MoedasCards.Clear();
-            var MoedasCadastradas = await _moedaRepository.GetMoedas();
+            var MoedasCadastradas = await _moedaRepository.AllAsync();
             foreach (var moeda in MoedasCadastradas)
             {
                 MoedasCards.Add(new MoedaCardModel()
@@ -130,7 +129,8 @@ namespace Contas.AppCore.ViewModels
         [RelayCommand]
         async Task Configuracoes()
         {
-
+            var page = new ConfiguracoesPage(); 
+            await Page.Navigation.PushAsync(page);
         }
 
         [RelayCommand]
@@ -146,7 +146,7 @@ namespace Contas.AppCore.ViewModels
 
         private async Task CarreguePerfil()
         {
-            var perfil = await _perfilRepository.GetPerfil();
+            var perfil = await _perfilRepository.GetPerfilAsync();
             PerfilModel = new PerfilAppModel()
             {
                 NomeUsuario = perfil?.Nome

@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Contas.AppCore.Attributes;
 using Core.Interfaces.Repository;
+using Core.Interfaces.Services;
 
 namespace Contas.AppCore.ViewModels
 {
@@ -14,7 +15,8 @@ namespace Contas.AppCore.ViewModels
         string versaoBanco;
 
         [Dependent]
-        IBancoRepository _bancoRepository { get; set; }
+        IDBManager _bancoRepository { get; set; }
+
 
         public override async Task OnAppearingAsync(object parametro)
         {
@@ -28,16 +30,6 @@ namespace Contas.AppCore.ViewModels
         {
             await Page.Navigation.PopAsync();
         }
-
-        [RelayCommand]
-        async void ExportarBancoDeDados()
-        {
-            var caminho = _bancoRepository.ExportarBancoDeDados();
-            await Share.RequestAsync(new ShareFileRequest
-            {
-                Title = "Backup do banco de dados local",
-                File = new ShareFile(caminho)
-            });
-        }
+         
     }
 }

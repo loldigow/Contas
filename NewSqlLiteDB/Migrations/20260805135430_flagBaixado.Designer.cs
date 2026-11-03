@@ -3,16 +3,15 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SQLiteDB;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion; 
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
-    [DbContext(typeof(AppDBContext))]
-    [Migration("20260807172012_07082026")]
-    partial class _07082026
+    [DbContext(typeof(SqlLiteDBContext))]
+    [Migration("20260805135430_flagBaixado")]
+    partial class flagBaixado
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -70,9 +69,6 @@ namespace SQLiteDB.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal>("Valor")
-                        .HasColumnType("TEXT");
-
-                    b.Property<decimal>("ValorBaixa")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");

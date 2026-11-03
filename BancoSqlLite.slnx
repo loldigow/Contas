@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Core/Core.csproj" />
   <Project Path="Migration/Migration.csproj" />
+  <Project Path="NewSqlLiteDB/NewSqlLiteDB.csproj" />
   <Project Path="SQLiteDB/SQLiteDB.csproj" />
 </Solution>

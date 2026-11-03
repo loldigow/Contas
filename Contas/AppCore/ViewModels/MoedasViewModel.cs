@@ -5,6 +5,7 @@ using Contas.AppCore.Models;
 using Contas.AppCore.Views;
 using Core.Enumeradores;
 using Core.Interfaces.Repository;
+using Core.Interfaces.Services;
 using Core.Models;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,8 @@ namespace Contas.AppCore.ViewModels
         public ObservableCollection<GestaoMoedaCardModel> Moedas { get; set; } = new ObservableCollection<GestaoMoedaCardModel>();
 
         [Dependent]
+        IMoedaService _moedasService { get; set; }
+        [Dependent]
         IMoedasRepository _moedasRepository { get; set; }
 
         public override async Task OnAppearingAsync(object parametro)
@@ -30,7 +33,7 @@ namespace Contas.AppCore.ViewModels
             try
             {
                 Moedas.Clear();
-                var moedasInfo = await _moedasRepository.GetMoedasInfo();
+                var moedasInfo = await _moedasRepository.GetMoedasInfoAsync();
                 foreach (var moeda in moedasInfo)
                 {
                     Moedas.Add(GestaoMoedaCardModel.FromMoedaInfoDTO(moeda));
@@ -43,14 +46,14 @@ namespace Contas.AppCore.ViewModels
         }
 
         [RelayCommand]
-        async void ApagueMoeda(GestaoMoedaCardModel moeda)
+        async Task ApagueMoeda(GestaoMoedaCardModel moeda)
         {
             var result = await PopupSelection.Select<SimNaoEnum>("Confirmar", $"Deseja apagar '{moeda.Name}'\r\nAo apagar esta moeda, todos os lançamentos serão excluidos e inclusive as baixas") ?? SimNaoEnum.NAO;
             if (result == SimNaoEnum.SIM)
             {
                 try
                 {
-                    if (await _moedasRepository.ApagueMoeda(moeda.IDMoeda))
+                    if (await _moedasService.ApagueMoedaAsync(moeda.IDMoeda))
                     {
                         await AppPopupPage.ShowSucesso("Sucesso", "Moeda excluída com sucesso");
                     }
@@ -63,13 +66,13 @@ namespace Contas.AppCore.ViewModels
         }
 
         [RelayCommand]
-        async void Voltar()
+        async Task Voltar()
         {
             await Page.Navigation.PopAsync();
         }
 
         [RelayCommand]
-        async void AbraCadastroMoeda()
+        async Task AbraCadastroMoeda()
         {
             var page = new CadastroMoeda();
             page.PageClosed += async (sender, e) =>

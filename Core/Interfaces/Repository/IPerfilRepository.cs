@@ -1,10 +1,10 @@
-﻿using Core.Models;
+﻿using Core.Model;
+using Core.Models;
 
 namespace Core.Interfaces.Repository
 {
-    public interface IPerfilRepository
+    public interface IPerfilRepository : IRepository<Perfil>
     {
-        Task<Perfil> GetPerfil();
-        Task Salve(Perfil perfil);
+        Task<Perfil> GetPerfilAsync(); 
     }
 }

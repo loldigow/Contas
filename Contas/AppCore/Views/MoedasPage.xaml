@@ -21,10 +21,10 @@
                             <controles:AppBorder.StrokeShape>
                                 <RoundRectangle CornerRadius="5" />
                             </controles:AppBorder.StrokeShape>
-                            <Grid ColumnDefinitions="*,*,auto" Margin="5">
+                            <Grid ColumnDefinitions="*,auto" Margin="5">
 
-                                <controles:AppLabel Grid.Column="0" TextColor="White" Text="{Binding Name}" Padding="10"/>
-                                <StackLayout Grid.Column="1" Spacing="0">
+                                <StackLayout Grid.Column="0" Spacing="0">
+                                <controles:AppLabel Grid.Column="0" FontSize="16" FontAttributes="Bold" TextColor="White" Text="{Binding Name}" Padding="5"/>
 
 
                                     <controles:AppLabel  TextColor="White" >
@@ -41,6 +41,7 @@
                                             <FormattedString>
                                                 <Span Text="Total: "/>
                                                 <Span Text="{Binding Total}"/>
+                                                <Span Text="{Binding Simbolo}"/>
                                             </FormattedString>
                                         </controles:AppLabel.FormattedText>
                                     </controles:AppLabel>
@@ -48,7 +49,7 @@
  
 
                                 </StackLayout>
-                                <controles:FontAwesome Grid.Column="2" Icon="Trash" TextColor="Red" VerticalTextAlignment="Center" Padding="10">
+                                <controles:FontAwesome Grid.Column="1" Icon="Trash" TextColor="Red" VerticalTextAlignment="Center" Padding="10">
                                     <controles:FontAwesome.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding Source={x:Reference TelaMoedasCadastros}, Path=BindingContext.ApagueMoedaCommand}" CommandParameter="{Binding .}"/>
                                     </controles:FontAwesome.GestureRecognizers>

@@ -51,11 +51,10 @@ namespace Contas.AppCore.ViewModels
 
                     };
 
-                    if (await _moedaRepository.Salve(moedaModel) == 1)
-                    {
-                        await AppPopupPage.ShowSucesso("Sucesso", "Baixa realizada");
-                        SalvarIsVisible = false;
-                    }
+                    await _moedaRepository.SaveAsync(moedaModel); 
+                    await AppPopupPage.ShowSucesso("Sucesso", "Baixa realizada");
+                    SalvarIsVisible = false;
+
                 }
             }
             catch (Exception e)

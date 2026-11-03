@@ -10,7 +10,7 @@ namespace SQLiteDB
     public class AppDBContext : DbContext
     { 
 
-        public AppDBContext()
+        public AppDBContext(DbContextOptions<> optionsBuilder) : base(optionsBuilder)
         {
         }
 

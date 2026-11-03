@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace SQLiteDB.Migrations
+namespace NewSqlLiteDB.Migrations
 {
     /// <inheritdoc />
     public partial class flagBaixado : Migration
